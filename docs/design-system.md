@@ -84,7 +84,7 @@ Regras: no máximo dois pesos por bloco; títulos de visual em caixa alta apenas
 **Sidebar (páginas 2–4)**
 - Logo Horizonte Varejo em SVG (176 × 44 px), com tagline “Inteligência comercial”.
 - Navegação: quatro itens, 38 px de altura, 46 px de passo; item ativo com barra verde de 3 px e texto branco.
-- **Mapa de regiões:** Shape Map nativo com TopoJSON das cinco regiões, preenchimento verde e nome da região no tooltip.
+- **Mapa de regiões:** SVG local do Brasil, 176 × 170 px, com as cinco regiões coloridas, usado nas páginas internas.
 - **Filtro de região:** lista de cinco regiões sincronizada entre as páginas (`syncGroup: Regiao`).
 
 **Visão Executiva (sem sidebar)**
