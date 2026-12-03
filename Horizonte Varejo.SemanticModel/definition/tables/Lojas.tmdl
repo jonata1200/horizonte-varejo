@@ -1,0 +1,92 @@
+/// Cadastro das lojas da rede: região, cidade, formato, área de vendas e gerente responsável.
+table Lojas
+	lineageTag: 93cb9c95-5f38-5566-86cf-68622eb8a05e
+
+	column Loja
+		dataType: string
+		isKey
+		lineageTag: 4f3ad382-c6e6-5e58-9171-5be1bf3227b4
+		summarizeBy: none
+		sourceColumn: Loja
+
+	column Regiao
+		dataType: string
+		lineageTag: 14e6e5e9-ddf5-5c18-8bfc-5478bddabf1a
+		summarizeBy: none
+		sourceColumn: Regiao
+
+	column Gerente
+		dataType: string
+		lineageTag: 19d76aea-921d-5a82-b97f-58cc036c5391
+		summarizeBy: none
+		sourceColumn: Gerente
+
+	column Formato
+		dataType: string
+		lineageTag: 09152a7e-32fc-574c-9cb6-2512b2e80699
+		summarizeBy: none
+		sourceColumn: Formato
+
+	column Cidade
+		dataType: string
+		lineageTag: 6ad33a6c-c762-516b-a56d-0d40346225eb
+		summarizeBy: none
+		sourceColumn: Cidade
+
+	column UF
+		dataType: string
+		lineageTag: fe186ea7-bbd7-5326-89db-f67bc52f0c24
+		summarizeBy: none
+		sourceColumn: UF
+
+	column Abertura
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: c359a77f-9b4e-5e7b-a8e6-34382b6dc538
+		summarizeBy: none
+		sourceColumn: Abertura
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AreaM2
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 40bd0ff7-a6a0-5087-ae41-c3648c66d6b6
+		summarizeBy: sum
+		sourceColumn: AreaM2
+
+	column Estado = SWITCH ( Lojas[UF], "AC", "Acre", "AL", "Alagoas", "AP", "Amapá", "AM", "Amazonas", "BA", "Bahia", "CE", "Ceará", "DF", "Distrito Federal", "ES", "Espírito Santo", "GO", "Goiás", "MA", "Maranhão", "MT", "Mato Grosso", "MS", "Mato Grosso do Sul", "MG", "Minas Gerais", "PA", "Pará", "PB", "Paraíba", "PR", "Paraná", "PE", "Pernambuco", "PI", "Piauí", "RJ", "Rio de Janeiro", "RN", "Rio Grande do Norte", "RS", "Rio Grande do Sul", "RO", "Rondônia", "RR", "Roraima", "SC", "Santa Catarina", "SP", "São Paulo", "SE", "Sergipe", "TO", "Tocantins" )
+		dataType: string
+		lineageTag: c70b74fb-cd67-4850-ac61-675902bbe757
+		dataCategory: StateOrProvince
+		summarizeBy: none
+
+	hierarchy Localizacao
+		lineageTag: 1fea2495-64a7-5b62-9131-7ee39c7b0464
+
+		level Regiao
+			lineageTag: e6b0cfd9-52d8-52ac-a5bb-b5f551044f72
+			column: Regiao
+
+		level UF
+			lineageTag: c4665519-7819-5531-bd1a-93d044e118cc
+			column: UF
+
+		level Cidade
+			lineageTag: c71064b5-1f25-5935-a0bc-0409c017e5be
+			column: Cidade
+
+		level Loja
+			lineageTag: bb2b1b85-01da-58a0-9963-384a4decfb9e
+			column: Loja
+
+	partition Lojas = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "\lojas.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipado = Table.TransformColumnTypes(Cabecalho,{{"Loja", type text}, {"Regiao", type text}, {"Cidade", type text}, {"UF", type text}, {"Formato", type text}, {"Gerente", type text}, {"Abertura", type date}, {"AreaM2", Int64.Type}}, "en-US")
+				in
+				    Tipado
+

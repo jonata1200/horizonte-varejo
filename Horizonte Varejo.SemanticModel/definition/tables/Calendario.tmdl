@@ -1,0 +1,90 @@
+/// Calendário contínuo marcado como tabela de datas, com atributos de ano, mês, trimestre e dia da semana.
+table Calendario
+	lineageTag: 9d3fb45a-b115-5776-b3dd-ea89ff615f72
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 12ef2be6-a977-5454-b3e6-421b6ad5c11c
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 33da8ab6-85b2-5611-9f47-055192a78f31
+		summarizeBy: none
+		sourceColumn: Ano
+
+	column MesNumero
+		dataType: int64
+		isHidden
+		lineageTag: 62107414-e3ab-5c2f-b813-ededa9d1fee0
+		summarizeBy: none
+		sourceColumn: MesNumero
+
+	column MesAno
+		dataType: string
+		lineageTag: cc6f44f4-a00c-536e-a9db-84da3e30ab4e
+		summarizeBy: none
+		sourceColumn: MesAno
+		sortByColumn: AnoMes
+
+	column AnoMes
+		dataType: int64
+		isHidden
+		lineageTag: 7113cb21-e32a-52d7-94a1-ce2dd868d83c
+		summarizeBy: none
+		sourceColumn: AnoMes
+
+	column Trimestre
+		dataType: string
+		lineageTag: 959b318e-7da2-5195-88fe-37713d3aae3e
+		summarizeBy: none
+		sourceColumn: Trimestre
+		sortByColumn: TrimestreNumero
+
+	column DiaSemana
+		dataType: string
+		lineageTag: 00e055ed-c594-5ec8-9c80-6098610f2937
+		summarizeBy: none
+		sourceColumn: DiaSemana
+		sortByColumn: DiaSemanaNumero
+
+	column Mes
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: e142fcc4-001f-5408-89c7-b35729dc7cae
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TrimestreNumero
+		dataType: int64
+		isHidden
+		lineageTag: 47c586c8-2b6e-5392-8e8c-6db55daebb14
+		summarizeBy: none
+		sourceColumn: TrimestreNumero
+
+	column DiaSemanaNumero
+		dataType: int64
+		isHidden
+		lineageTag: e0d5d269-0320-5d88-9fba-e4b577e99802
+		summarizeBy: none
+		sourceColumn: DiaSemanaNumero
+
+	partition Calendario = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "\calendario.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipado = Table.TransformColumnTypes(Cabecalho,{{"Data", type date}, {"Ano", Int64.Type}, {"MesNumero", Int64.Type}, {"MesAno", type text}, {"AnoMes", Int64.Type}, {"Trimestre", type text}, {"TrimestreNumero", Int64.Type}, {"DiaSemana", type text}, {"DiaSemanaNumero", Int64.Type}, {"Mes", type date}}, "en-US")
+				in
+				    Tipado
+

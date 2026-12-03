@@ -1,0 +1,69 @@
+/// Cadastro de produtos com categoria, marca, preço de tabela e custo unitário.
+table Produtos
+	lineageTag: c46de3e8-aa42-5a3b-85cf-b3b9bf51445d
+
+	column Produto
+		dataType: string
+		isKey
+		lineageTag: 83694836-c02c-537e-b1be-120cf7e4c486
+		summarizeBy: none
+		sourceColumn: Produto
+
+	column Categoria
+		dataType: string
+		lineageTag: 94771afb-f55b-58c8-827a-ef0602737317
+		summarizeBy: none
+		sourceColumn: Categoria
+
+	column Marca
+		dataType: string
+		lineageTag: da2e3719-316f-5232-aa55-c43091a33ccb
+		summarizeBy: none
+		sourceColumn: Marca
+
+	column PrecoUnitario
+		dataType: decimal
+		formatString: R$ #,##0.00
+		lineageTag: f1c97897-5425-5db0-974f-fd348cb0ad78
+		summarizeBy: none
+		sourceColumn: PrecoUnitario
+
+	column SKU
+		dataType: string
+		lineageTag: 6fe51480-27f6-56af-81fd-05d64eb210f4
+		summarizeBy: none
+		sourceColumn: SKU
+
+	column CustoUnitario
+		dataType: decimal
+		isHidden
+		formatString: R$ #,##0.00
+		lineageTag: 5eaa33f2-cc6b-575c-83c4-9cf0bce395d2
+		summarizeBy: none
+		sourceColumn: CustoUnitario
+
+	hierarchy 'Categoria e Marca'
+		lineageTag: bbaa7515-afaa-5827-b1e9-a4468e0057c2
+
+		level Categoria
+			lineageTag: 6c87e1fe-41c1-5555-ab28-03767b478aa5
+			column: Categoria
+
+		level Marca
+			lineageTag: eeaef4ea-c681-5c2c-ade6-b08aba186b1c
+			column: Marca
+
+		level Produto
+			lineageTag: 2da85e93-b177-5bb4-a6df-75deaa22b4b9
+			column: Produto
+
+	partition Produtos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "\produtos.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipado = Table.TransformColumnTypes(Cabecalho,{{"SKU", type text}, {"Produto", type text}, {"Categoria", type text}, {"Marca", type text}, {"PrecoUnitario", Currency.Type}, {"CustoUnitario", Currency.Type}}, "en-US")
+				in
+				    Tipado
+

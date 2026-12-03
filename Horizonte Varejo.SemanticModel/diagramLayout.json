@@ -1,0 +1,96 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 568.32775153564648,
+            "y": 532.61605039079063
+          },
+          "nodeIndex": "Calendario",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 128.63731553612661
+          },
+          "nodeIndex": "Lojas",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 447.45299248101247,
+            "y": -50
+          },
+          "nodeIndex": "Produtos",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 335.73677011186794,
+            "y": 179.07983037212279
+          },
+          "nodeIndex": "Vendas",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 802.32775153564648,
+            "y": 327.30802519539532
+          },
+          "nodeIndex": "Canais",
+          "nodeLineageTag": "edeb7632-41c6-5ff8-a614-bf7514df1e48",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1086.3277515356465,
+            "y": 351.30802519539532
+          },
+          "nodeIndex": "MetasAlocadas",
+          "nodeLineageTag": "137841db-7cf6-58f9-a66c-29f2bf02b970",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 40.0525547248832,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Horizonte Varejo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fd5cf12e-784a-4ce8-a6fa-cf5a90d46b84"
+  }
+}

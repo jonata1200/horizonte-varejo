@@ -1,0 +1,40 @@
+relationship 070aa8f9-6aa9-4c35-8e29-ab827047c558
+	relyOnReferentialIntegrity
+	fromColumn: Vendas.Data
+	toColumn: Calendario.Data
+
+relationship 10ed695c-6281-475d-96fe-0eb4be66035e
+	relyOnReferentialIntegrity
+	fromColumn: Vendas.Loja
+	toColumn: Lojas.Loja
+
+relationship 1633b339-4814-43ef-8662-86e82973b635
+	relyOnReferentialIntegrity
+	fromColumn: Vendas.Produto
+	toColumn: Produtos.Produto
+
+relationship fc2ffd25-0ecb-44cc-8e6a-ad5199358dd0
+	relyOnReferentialIntegrity
+	fromColumn: Vendas.Canal
+	toColumn: Canais.Canal
+
+relationship de9b0a71-e273-45b8-b0e1-54c4669b5899
+	relyOnReferentialIntegrity
+	fromColumn: MetasAlocadas.Loja
+	toColumn: Lojas.Loja
+
+relationship ab4649cc-8275-4de2-a118-ff8dbd55cfeb
+	relyOnReferentialIntegrity
+	fromColumn: MetasAlocadas.Data
+	toColumn: Calendario.Data
+
+relationship bc1c2901-c361-403c-a884-51a8f0412dcd
+	relyOnReferentialIntegrity
+	fromColumn: MetasAlocadas.Canal
+	toColumn: Canais.Canal
+
+relationship b125caad-235b-4e6e-8cf2-5da6671e77c1
+	relyOnReferentialIntegrity
+	fromColumn: MetasAlocadas.Produto
+	toColumn: Produtos.Produto
+

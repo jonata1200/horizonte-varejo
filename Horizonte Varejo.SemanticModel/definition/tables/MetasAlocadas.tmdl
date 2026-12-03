@@ -1,0 +1,54 @@
+/// Metas mensais alocadas por loja, canal e produto, preservando o total mensal da loja.
+table MetasAlocadas
+	isHidden
+	lineageTag: 51162958-19d7-4065-b381-5176d6b57c06
+
+	column Loja
+		dataType: string
+		isHidden
+		lineageTag: 245f80a4-061c-48d4-9969-5bada2c52509
+		summarizeBy: none
+		sourceColumn: Loja
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 77900c27-1fab-4056-ad03-33ae8b4df110
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Canal
+		dataType: string
+		isHidden
+		lineageTag: 128c4815-83e6-44f2-8c07-5720e5fa6cb6
+		summarizeBy: none
+		sourceColumn: Canal
+
+	column Produto
+		dataType: string
+		isHidden
+		lineageTag: 8c6097c3-bdb7-475d-9116-1d5e2a782695
+		summarizeBy: none
+		sourceColumn: Produto
+
+	column MetaBRL
+		dataType: decimal
+		isHidden
+		formatString: R$ #,##0.00
+		lineageTag: 3671f269-80a1-4169-b1a1-4b8ee0127f7b
+		summarizeBy: sum
+		sourceColumn: MetaBRL
+
+	partition MetasAlocadas = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "\metas_alocadas.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipado = Table.TransformColumnTypes(Cabecalho,{{"Loja", type text}, {"Data", type date}, {"Canal", type text}, {"Produto", type text}, {"MetaBRL", Currency.Type}}, "en-US")
+				in
+				    Tipado
+

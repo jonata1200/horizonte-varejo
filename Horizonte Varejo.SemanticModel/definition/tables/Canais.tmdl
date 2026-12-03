@@ -1,0 +1,15 @@
+/// Dimensão de canais de venda: loja física, app, site e WhatsApp.
+table Canais
+	lineageTag: edeb7632-41c6-5ff8-a614-bf7514df1e48
+
+	column Canal
+		dataType: string
+		isKey
+		lineageTag: e63142ed-c169-5307-a472-a7a32e1cc933
+		summarizeBy: none
+		sourceColumn: [Canal]
+
+	partition Canais = calculated
+		mode: import
+		source = DATATABLE("Canal", STRING, {{"Loja Fisica"}, {"App"}, {"Site"}, {"WhatsApp"}})
+

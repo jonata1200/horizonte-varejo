@@ -1,0 +1,646 @@
+table Vendas
+	lineageTag: 62be072e-8204-544d-a868-eff7cc6ecaf2
+
+	/// Receita bruta realizada, líquida de descontos, no contexto de filtro.
+	measure Receita = SUM ( Vendas[ReceitaBRL] )
+		formatString: R$ #,##0
+		displayFolder: 01 Receita
+		lineageTag: ca2093df-6091-ada2-4451-1b61c71440fb
+
+	/// Custo do produto vendido no contexto de filtro.
+	measure Custo = SUM ( Vendas[CustoBRL] )
+		formatString: R$ #,##0
+		displayFolder: 02 Rentabilidade
+		lineageTag: bf86591d-89d0-a9af-8419-8fad9236db27
+
+	/// Margem bruta percentual sobre a receita.
+	measure 'Margem %' = DIVIDE ( [Lucro Bruto], [Receita] )
+		formatString: 0.0%
+		displayFolder: 02 Rentabilidade
+		lineageTag: 58bcfcb4-6698-cff2-9271-1d59d1c91c70
+
+	/// Quantidade de itens vendidos no contexto de filtro.
+	measure 'Itens Vendidos' = SUM ( Vendas[Quantidade] )
+		formatString: #,##0
+		displayFolder: 03 Volume
+		lineageTag: d37307ea-f1c1-d310-5bee-539014784153
+
+	/// Receita acumulada do ano corrente até a data de corte da base.
+	measure 'Receita YTD' =
+			VAR DataCorte = CALCULATE ( MAX ( Vendas[Data] ), REMOVEFILTERS () )
+			RETURN
+			    CALCULATE (
+			        [Receita],
+			        REMOVEFILTERS ( Calendario ),
+			        Calendario[Data] >= DATE ( YEAR ( DataCorte ), 1, 1 ),
+			        Calendario[Data] <= DataCorte
+			    )
+		formatString: R$ #,##0
+		displayFolder: 01 Receita
+		lineageTag: e9a21950-4cdd-23f0-784e-0d30e13372b6
+
+	/// Receita do mesmo período do ano anterior.
+	measure 'Receita LY' = CALCULATE ( [Receita], SAMEPERIODLASTYEAR ( Calendario[Data] ) )
+		formatString: R$ #,##0
+		displayFolder: 01 Receita
+		lineageTag: 1c64fbfd-6198-6b92-253c-4f2190a7ba2d
+
+	/// Receita acumulada do mesmo período do ano anterior, comparável ao YTD.
+	measure 'Receita YTD LY' =
+			VAR DataCorte = CALCULATE ( MAX ( Vendas[Data] ), REMOVEFILTERS () )
+			VAR AnoAnterior = YEAR ( DataCorte ) - 1
+			RETURN
+			    CALCULATE (
+			        [Receita],
+			        REMOVEFILTERS ( Calendario ),
+			        Calendario[Data] >= DATE ( AnoAnterior, 1, 1 ),
+			        Calendario[Data] <= DATE ( AnoAnterior, MONTH ( DataCorte ), DAY ( DataCorte ) )
+			    )
+		formatString: R$ #,##0
+		displayFolder: 01 Receita
+		lineageTag: 1cc14cdb-8bfa-c36e-5d62-49ead5d03320
+
+	/// Receita dos últimos 12 meses encerrados na data de corte.
+	measure 'Receita 12M' = CALCULATE ( [Receita], DATESINPERIOD ( Calendario[Data], MAX ( Calendario[Data] ), -12, MONTH ) )
+		formatString: R$ #,##0
+		displayFolder: 01 Receita
+		lineageTag: a6583e2a-a12f-4619-f9a7-66ed9459c5ee
+
+	/// Receita menos custo do produto vendido.
+	measure 'Lucro Bruto' = [Receita] - [Custo]
+		formatString: R$ #,##0
+		displayFolder: 02 Rentabilidade
+		lineageTag: 4fbb2888-dc1f-cb4d-cf0f-1dfa52f485f5
+
+	/// Lucro bruto acumulado do ano corrente.
+	measure 'Lucro YTD' =
+			VAR DataCorte = CALCULATE ( MAX ( Vendas[Data] ), REMOVEFILTERS () )
+			RETURN
+			    CALCULATE (
+			        [Lucro Bruto],
+			        REMOVEFILTERS ( Calendario ),
+			        Calendario[Data] >= DATE ( YEAR ( DataCorte ), 1, 1 ),
+			        Calendario[Data] <= DataCorte
+			    )
+		formatString: R$ #,##0
+		displayFolder: 02 Rentabilidade
+		lineageTag: 906d0c5b-548e-8746-4526-7a0770e420bf
+
+	/// Lucro bruto acumulado do mesmo período do ano anterior.
+	measure 'Lucro YTD LY' =
+			VAR DataCorte = CALCULATE ( MAX ( Vendas[Data] ), REMOVEFILTERS () )
+			VAR AnoAnterior = YEAR ( DataCorte ) - 1
+			RETURN
+			    CALCULATE (
+			        [Lucro Bruto],
+			        REMOVEFILTERS ( Calendario ),
+			        Calendario[Data] >= DATE ( AnoAnterior, 1, 1 ),
+			        Calendario[Data] <= DATE ( AnoAnterior, MONTH ( DataCorte ), DAY ( DataCorte ) )
+			    )
+		formatString: R$ #,##0
+		displayFolder: 02 Rentabilidade
+		lineageTag: eb0a49ab-8609-87ff-4e33-a3ae9c56e52f
+
+	/// Variação percentual do lucro bruto acumulado contra o mesmo período do ano anterior.
+	measure 'Crescimento Lucro YTD' = DIVIDE ( [Lucro YTD] - [Lucro YTD LY], [Lucro YTD LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02 Rentabilidade
+		lineageTag: f544b1d3-f96d-22f4-3dcc-3920509f3378
+
+	/// Margem bruta acumulada do ciclo.
+	measure 'Margem YTD' = DIVIDE ( [Lucro YTD], [Receita YTD] )
+		formatString: 0.0%
+		displayFolder: 02 Rentabilidade
+		lineageTag: 738fd94f-e317-8d0f-32ae-5965e85a3567
+
+	/// Margem bruta acumulada do mesmo período do ano anterior.
+	measure 'Margem YTD LY' = DIVIDE ( [Lucro YTD LY], [Receita YTD LY] )
+		formatString: 0.0%
+		displayFolder: 02 Rentabilidade
+		lineageTag: 977a6eee-2a40-3472-e9bf-cfe4b41e5aa3
+
+	/// Variação da margem bruta em pontos percentuais contra o ano anterior.
+	measure 'Variacao Margem pp' = ( [Margem YTD] - [Margem YTD LY] ) * 100
+		formatString: +0.0 "p.p.";-0.0 "p.p.";0.0 "p.p."
+		displayFolder: 02 Rentabilidade
+		lineageTag: d228f925-f0e9-63b9-b031-8e28873dd312
+
+	/// Desconto médio concedido sobre o preço de tabela.
+	measure 'Desconto %' = VAR Bruto = SUMX ( Vendas, Vendas[Quantidade] * RELATED ( Produtos[PrecoUnitario] ) ) RETURN DIVIDE ( Bruto - [Receita], Bruto )
+		formatString: 0.0%
+		displayFolder: 02 Rentabilidade
+		lineageTag: 26d33e39-a8e9-cfa6-940f-d36b96a773dd
+
+	/// Itens vendidos acumulados no ciclo.
+	measure 'Itens YTD' =
+			VAR DataCorte = CALCULATE ( MAX ( Vendas[Data] ), REMOVEFILTERS () )
+			RETURN
+			    CALCULATE (
+			        [Itens Vendidos],
+			        REMOVEFILTERS ( Calendario ),
+			        Calendario[Data] >= DATE ( YEAR ( DataCorte ), 1, 1 ),
+			        Calendario[Data] <= DataCorte
+			    )
+		formatString: #,##0
+		displayFolder: 03 Volume
+		lineageTag: 7991e645-511f-4c40-5ee8-ff52f0072b6e
+
+	/// Itens vendidos no mesmo período do ano anterior.
+	measure 'Itens YTD LY' =
+			VAR DataCorte = CALCULATE ( MAX ( Vendas[Data] ), REMOVEFILTERS () )
+			VAR AnoAnterior = YEAR ( DataCorte ) - 1
+			RETURN
+			    CALCULATE (
+			        [Itens Vendidos],
+			        REMOVEFILTERS ( Calendario ),
+			        Calendario[Data] >= DATE ( AnoAnterior, 1, 1 ),
+			        Calendario[Data] <= DATE ( AnoAnterior, MONTH ( DataCorte ), DAY ( DataCorte ) )
+			    )
+		formatString: #,##0
+		displayFolder: 03 Volume
+		lineageTag: f4c2d304-688b-6ac3-a480-786adfc69855
+
+	/// Variação percentual do volume acumulado contra o ano anterior.
+	measure 'Crescimento Itens YTD' = DIVIDE ( [Itens YTD] - [Itens YTD LY], [Itens YTD LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Volume
+		lineageTag: 040bb696-8ff8-e979-6202-9b7c1e4f0918
+
+	/// Preço médio realizado por item.
+	measure 'Preco Medio' = DIVIDE ( [Receita], [Itens Vendidos] )
+		formatString: R$ #,##0.00
+		displayFolder: 03 Volume
+		lineageTag: be76fac0-a450-aa1c-ea79-0d404516e234
+
+	/// Preço médio realizado por item no ciclo.
+	measure 'Preco Medio YTD' = DIVIDE ( [Receita YTD], [Itens YTD] )
+		formatString: R$ #,##0.00
+		displayFolder: 03 Volume
+		lineageTag: de6e2878-d1e1-1e78-562a-ae16132cc1ac
+
+	/// Preço médio realizado por item no mesmo período do ano anterior.
+	measure 'Preco Medio YTD LY' = DIVIDE ( [Receita YTD LY], [Itens YTD LY] )
+		formatString: R$ #,##0.00
+		displayFolder: 03 Volume
+		lineageTag: 78cea269-a7c4-1354-2b8a-3ba754ec3b46
+
+	/// Variação do preço médio contra o ano anterior.
+	measure 'Crescimento Preco YTD' = DIVIDE ( [Preco Medio YTD] - [Preco Medio YTD LY], [Preco Medio YTD LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Volume
+		lineageTag: afed3063-70ad-dd1c-a824-62205bcf871b
+
+	/// Meta alocada por loja, mês, canal e produto, preservando o total mensal da loja.
+	measure Meta = SUM ( MetasAlocadas[MetaBRL] )
+		formatString: R$ #,##0
+		displayFolder: 04 Metas
+		lineageTag: 26c38ea4-1ee2-48e7-a4cb-d34388029068
+
+	/// Meta acumulada do ciclo.
+	measure 'Meta YTD' =
+			VAR DataCorte = CALCULATE ( MAX ( Vendas[Data] ), REMOVEFILTERS () )
+			RETURN
+			    CALCULATE (
+			        [Meta],
+			        REMOVEFILTERS ( Calendario ),
+			        Calendario[Data] >= DATE ( YEAR ( DataCorte ), 1, 1 ),
+			        Calendario[Data] <= DataCorte
+			    )
+		formatString: R$ #,##0
+		displayFolder: 04 Metas
+		lineageTag: 934ef341-8839-72a2-0e72-e39e1a5b3c1f
+
+	/// Meta acumulada do mesmo período do ano anterior.
+	measure 'Meta YTD LY' =
+			VAR DataCorte = CALCULATE ( MAX ( Vendas[Data] ), REMOVEFILTERS () )
+			VAR AnoAnterior = YEAR ( DataCorte ) - 1
+			RETURN
+			    CALCULATE (
+			        [Meta],
+			        REMOVEFILTERS ( Calendario ),
+			        Calendario[Data] >= DATE ( AnoAnterior, 1, 1 ),
+			        Calendario[Data] <= DATE ( AnoAnterior, MONTH ( DataCorte ), DAY ( DataCorte ) )
+			    )
+		formatString: R$ #,##0
+		displayFolder: 04 Metas
+		lineageTag: 8b562287-dd48-5cf1-86c5-fec3fc73c014
+
+	/// Crescimento da meta contra o mesmo período do ano anterior.
+	measure 'Crescimento Meta YTD' = DIVIDE ( [Meta YTD] - [Meta YTD LY], [Meta YTD LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 04 Metas
+		lineageTag: a10fcbf3-7c61-3346-9b29-f1525e13a654
+
+	/// Atingimento da meta de receita no contexto de filtro.
+	measure 'Atingimento %' = DIVIDE ( [Receita], [Meta] )
+		formatString: 0.0%
+		displayFolder: 04 Metas
+		lineageTag: 0b440eff-e01c-80bb-b07b-ab338aba8e17
+
+	/// Atingimento acumulado da meta no ciclo.
+	measure 'Atingimento YTD' = DIVIDE ( [Receita YTD], [Meta YTD] )
+		formatString: 0.0%
+		displayFolder: 04 Metas
+		lineageTag: 8cd12ac3-756e-b275-acba-baf3e83d2751
+
+	/// Atingimento acumulado no mesmo período do ano anterior.
+	measure 'Atingimento YTD LY' = DIVIDE ( [Receita YTD LY], [Meta YTD LY] )
+		formatString: 0.0%
+		displayFolder: 04 Metas
+		lineageTag: 4e7c3adf-72b7-a7d1-28d6-c46c027a7b02
+
+	/// Variação do atingimento em pontos percentuais contra o ano anterior.
+	measure 'Variacao Atingimento pp' = ( [Atingimento YTD] - [Atingimento YTD LY] ) * 100
+		formatString: +0.0 "p.p.";-0.0 "p.p.";0.0 "p.p."
+		displayFolder: 04 Metas
+		lineageTag: cfcd5b19-f14f-a2c3-0ae7-8decf9e1dda4
+
+	/// Diferença entre receita e meta no contexto de filtro.
+	measure 'Gap Meta' = [Receita] - [Meta]
+		formatString: R$ #,##0;-R$ #,##0
+		displayFolder: 04 Metas
+		lineageTag: efb83688-f120-29c8-29d4-71c078ac512d
+
+	/// Diferença entre receita e meta acumuladas no ciclo.
+	measure 'Gap Meta YTD' = [Receita YTD] - [Meta YTD]
+		formatString: R$ #,##0;-R$ #,##0
+		displayFolder: 04 Metas
+		lineageTag: 140b3412-c7bf-a70e-8acc-fc2230678861
+
+	/// Gap acumulado como percentual da meta do ciclo.
+	measure 'Gap % da Meta' = DIVIDE ( [Gap Meta YTD], [Meta YTD] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 04 Metas
+		lineageTag: f12a782e-eb34-6317-574c-2137b26b2993
+
+	/// Classificação qualitativa do atingimento da unidade no ciclo.
+	measure 'Status Meta' = VAR Atingimento = [Atingimento YTD] RETURN SWITCH ( TRUE (), ISBLANK ( Atingimento ), "Sem meta", Atingimento >= 1, "Acima da meta", Atingimento >= 0.98, "No ritmo", Atingimento >= 0.96, "Atenção", "Crítico" )
+		displayFolder: 04 Metas
+		lineageTag: 95d3e37f-e3d7-0997-c81b-ec412e383957
+
+	/// Crescimento da receita acumulada contra o mesmo período do ano anterior.
+	measure 'Crescimento YTD' = DIVIDE ( [Receita YTD] - [Receita YTD LY], [Receita YTD LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 05 Comparativos
+		lineageTag: 04c972c7-5f28-b054-8afd-cae6fe76f6cc
+
+	/// Participação da linha ou seleção sobre o total visível.
+	measure 'Participacao %' = DIVIDE ( [Receita], CALCULATE ( [Receita], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: 05 Comparativos
+		lineageTag: 0de0dcb7-8d69-ee24-d5c3-bb39a7351fa4
+
+	/// Participação da linha ou seleção sobre a receita acumulada visível.
+	measure 'Participacao YTD %' = DIVIDE ( [Receita YTD], CALCULATE ( [Receita YTD], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: 05 Comparativos
+		lineageTag: b6227938-629f-367c-f3e1-d33129d119e0
+
+	/// Posição da loja por receita acumulada dentro da seleção.
+	measure 'Ranking Loja' = RANKX ( ALLSELECTED ( Lojas[Loja] ), [Receita YTD] )
+		formatString: 0
+		displayFolder: 05 Comparativos
+		lineageTag: d8762cb6-f02f-9320-1568-177d75ff4b9c
+
+	/// Quantidade de lojas no contexto de filtro.
+	measure 'Lojas na Rede' = COUNTROWS ( Lojas )
+		formatString: 0
+		displayFolder: 06 Rede
+		lineageTag: fb9657cd-71a3-8764-9f22-80687cdc0ec0
+
+	/// Quantidade de lojas com atingimento acumulado igual ou superior a 100%.
+	measure 'Lojas Acima da Meta' = COUNTROWS ( FILTER ( VALUES ( Lojas[Loja] ), [Atingimento YTD] >= 1 ) )
+		formatString: 0
+		displayFolder: 06 Rede
+		lineageTag: e4b76748-53d1-f2b8-544c-0b23d29fe70e
+
+	/// Percentual da rede com atingimento igual ou superior a 100%.
+	measure 'Percentual Lojas Acima' = DIVIDE ( [Lojas Acima da Meta], [Lojas na Rede] )
+		formatString: 0.0%
+		displayFolder: 06 Rede
+		lineageTag: 89d6beb0-cf89-487c-76ef-7357eaacd965
+
+	/// Área de vendas somada das lojas no contexto de filtro.
+	measure 'Area Total' = SUM ( Lojas[AreaM2] )
+		formatString: #,##0 "m²"
+		displayFolder: 06 Rede
+		lineageTag: 4ecd8251-ba24-388d-ddd5-79d34ffde197
+
+	/// Receita por metro quadrado de área de vendas.
+	measure 'Receita por m2' = DIVIDE ( [Receita], [Area Total] )
+		formatString: R$ #,##0
+		displayFolder: 06 Rede
+		lineageTag: e0ee421c-0f16-c010-eeb4-c2c66d97e228
+
+	/// Receita acumulada por metro quadrado de área de vendas.
+	measure 'Receita por m2 YTD' = DIVIDE ( [Receita YTD], [Area Total] )
+		formatString: R$ #,##0
+		displayFolder: 06 Rede
+		lineageTag: 4b8ef549-9ea8-c5b7-b672-5c8e4fda2396
+
+	/// Receita acumulada por metro quadrado no mesmo período do ano anterior.
+	measure 'Receita por m2 YTD LY' = DIVIDE ( [Receita YTD LY], [Area Total] )
+		formatString: R$ #,##0
+		displayFolder: 06 Rede
+		lineageTag: f15f3e3c-e1b2-7053-9eaa-aca273d630d3
+
+	/// Variação da produtividade por metro quadrado contra o ano anterior.
+	measure 'Crescimento Receita m2' = DIVIDE ( [Receita por m2 YTD] - [Receita por m2 YTD LY], [Receita por m2 YTD LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 06 Rede
+		lineageTag: 3e328a88-dc55-b8c3-b768-c1376b2fadd6
+
+	/// Quantidade de produtos com venda no contexto de filtro.
+	measure 'SKUs Ativos' = DISTINCTCOUNT ( Vendas[Produto] )
+		formatString: 0
+		displayFolder: 07 Produtos
+		lineageTag: 689dd91a-dfa9-5afc-0ac2-a72ff71f7c1a
+
+	/// Receita acumulada do ciclo corrente em milhões, para rótulos e centros de gráficos.
+	measure 'Receita do Ciclo' = DIVIDE ( [Receita YTD], 1000000 )
+		formatString: R$ #,##0.0 "mi"
+		displayFolder: 08 Apresentação
+		lineageTag: da2bfd32-36ea-da7c-a51a-23404dc34be8
+
+	/// Gap acumulado da meta no ciclo em milhares, para rótulos de gráficos.
+	measure 'Gap do Ciclo' = DIVIDE ( [Gap Meta YTD], 1000 )
+		formatString: R$ #,##0 "mil";-R$ #,##0 "mil"
+		displayFolder: 08 Apresentação
+		lineageTag: 6c910e16-f8a8-815c-43e9-19c4ff1fcf09
+
+	/// Data da última venda da base, usada como corte do ciclo.
+	measure 'Ultima Venda' = CALCULATE ( MAX ( Vendas[Data] ), REMOVEFILTERS () )
+		formatString: dd/mm/yyyy
+		displayFolder: 10 Apoio
+		lineageTag: 6eaeff69-fb6e-441e-8ccc-c343ca2c4bee
+
+	/// Quantidade de lojas com atingimento acumulado igual ou superior a 95%.
+	measure 'Lojas Acima 95' = COUNTROWS ( FILTER ( VALUES ( Lojas[Loja] ), [Atingimento YTD] >= 0.95 ) )
+		formatString: 0
+		displayFolder: 06 Rede
+		lineageTag: f21f43ce-a1d8-442c-87d6-5243c5c37a45
+
+	/// Receita acumulada dos canais digitais (App, Site e WhatsApp).
+	measure 'Receita Digital YTD' = CALCULATE ( [Receita YTD], Canais[Canal] IN { "App", "Site", "WhatsApp" } )
+		formatString: R$ #,##0
+		displayFolder: 06 Rede
+		lineageTag: 438a8fda-de06-4ee5-bfc3-453db2bded03
+
+	/// Participação dos canais digitais na receita acumulada.
+	measure 'Participacao Digital YTD' = DIVIDE ( [Receita Digital YTD], [Receita YTD] )
+		formatString: 0.0%
+		displayFolder: 06 Rede
+		lineageTag: e90f457a-6ee7-4fff-a009-e3f8cb55ee88
+
+	/// Nomes das duas regiões com maior receita no contexto.
+	measure 'Nome Top2 Regioes' = CONCATENATEX ( TOPN ( 2, VALUES ( Lojas[Regiao] ), [Receita YTD], DESC ), Lojas[Regiao], " e ", [Receita YTD], DESC )
+		displayFolder: 09 Narrativa
+		lineageTag: c3ebe8d4-197d-42ba-9e56-51b41d52691a
+
+	/// Participação das duas maiores regiões na receita do contexto.
+	measure 'Participacao Top2 Regioes' =
+			VAR Top2 = TOPN ( 2, VALUES ( Lojas[Regiao] ), [Receita YTD], DESC )
+			RETURN DIVIDE ( CALCULATE ( [Receita YTD], KEEPFILTERS ( Top2 ) ), [Receita YTD] )
+		formatString: 0.0%
+		displayFolder: 09 Narrativa
+		lineageTag: ed6582e9-1e9c-492a-9081-46837588aab9
+
+	/// Produto com maior receita no contexto.
+	measure 'Nome Top Produto' = CONCATENATEX ( TOPN ( 1, VALUES ( Produtos[Produto] ), [Receita YTD], DESC ), Produtos[Produto] )
+		displayFolder: 09 Narrativa
+		lineageTag: 5f8eec2d-233d-4b89-b5f1-dd27b5a44836
+
+	/// Participação do produto líder na receita do contexto.
+	measure 'Participacao Top Produto' =
+			VAR Top1 = TOPN ( 1, VALUES ( Produtos[Produto] ), [Receita YTD], DESC )
+			RETURN DIVIDE ( CALCULATE ( [Receita YTD], KEEPFILTERS ( Top1 ) ), [Receita YTD] )
+		formatString: 0.0%
+		displayFolder: 09 Narrativa
+		lineageTag: 8eb4d7d6-3006-4dc0-904e-e68819ed335b
+
+	/// Categoria com maior receita no contexto.
+	measure 'Nome Top Categoria' = CONCATENATEX ( TOPN ( 1, VALUES ( Produtos[Categoria] ), [Receita YTD], DESC ), Produtos[Categoria] )
+		displayFolder: 09 Narrativa
+		lineageTag: e5432a26-c76b-4107-bd90-dec95b8f3a17
+
+	/// Participação da categoria líder na receita do contexto.
+	measure 'Participacao Top Categoria' =
+			VAR Top1 = TOPN ( 1, VALUES ( Produtos[Categoria] ), [Receita YTD], DESC )
+			RETURN DIVIDE ( CALCULATE ( [Receita YTD], KEEPFILTERS ( Top1 ) ), [Receita YTD] )
+		formatString: 0.0%
+		displayFolder: 09 Narrativa
+		lineageTag: 3a008276-6f46-4592-8e6a-f76a94a0cb7d
+
+	/// Margem acumulada da categoria Vestuário.
+	measure 'Margem Vestuario' = CALCULATE ( [Margem YTD], Produtos[Categoria] = "Vestuario" )
+		formatString: 0.0%
+		displayFolder: 09 Narrativa
+		lineageTag: f8dd8ad8-8be8-40bd-a758-26c196255ac1
+
+	/// Participação da categoria Vestuário na receita do contexto.
+	measure 'Participacao Vestuario' = DIVIDE ( CALCULATE ( [Receita YTD], Produtos[Categoria] = "Vestuario" ), [Receita YTD] )
+		formatString: 0.0%
+		displayFolder: 09 Narrativa
+		lineageTag: 472da2ed-6c95-4138-84af-e41407c61593
+
+	/// Formato de loja com maior receita por metro quadrado.
+	measure 'Formato Mais Produtivo' =
+			VAR T = ADDCOLUMNS ( VALUES ( Lojas[Formato] ), "@Prod", DIVIDE ( [Receita YTD], [Area Total] ) )
+			RETURN CONCATENATEX ( TOPN ( 1, T, [@Prod], DESC ), Lojas[Formato] )
+		displayFolder: 09 Narrativa
+		lineageTag: d8d9ae0c-e946-48fa-9c27-d709217d6e0b
+
+	/// Receita por metro quadrado do formato líder.
+	measure 'Produtividade Formato Lider' = MAXX ( VALUES ( Lojas[Formato] ), DIVIDE ( [Receita YTD], [Area Total] ) )
+		formatString: R$ #,##0
+		displayFolder: 09 Narrativa
+		lineageTag: 76289f48-c2c6-4d28-9d7f-ae82da6590d8
+
+	/// Duas lojas com menor atingimento no contexto.
+	measure 'Nome Top2 Piores Lojas' = CONCATENATEX ( TOPN ( 2, VALUES ( Lojas[Loja] ), [Atingimento YTD], ASC ), Lojas[Loja], " e ", [Atingimento YTD], ASC )
+		displayFolder: 09 Narrativa
+		lineageTag: 8f8bd77d-464a-44f4-8584-7154e90c9f40
+
+	/// Gap combinado das duas lojas com menor atingimento.
+	measure 'Gap Top2 Piores' = SUMX ( TOPN ( 2, VALUES ( Lojas[Loja] ), [Gap Meta YTD], ASC ), [Gap Meta YTD] )
+		formatString: R$ #,##0;-R$ #,##0
+		displayFolder: 09 Narrativa
+		lineageTag: 11d73ea8-750f-408f-ae90-60adf8c98254
+
+	/// Duas lojas com maior gap negativo no contexto.
+	measure 'Nome Top2 Gap' = CONCATENATEX ( TOPN ( 2, VALUES ( Lojas[Loja] ), [Gap Meta YTD], ASC ), Lojas[Loja], " e ", [Gap Meta YTD], ASC )
+		displayFolder: 09 Narrativa
+		lineageTag: 5f2a57b3-319b-4fbf-a7f4-6c87348cc714
+
+	/// Ação recomendada a partir do status de meta da loja.
+	measure 'Acao Recomendada' = SWITCH ( [Status Meta], "Acima da meta", "Documentar boas práticas", "No ritmo", "Manter a cadência", "Atenção", "Acompanhar semanalmente", "Crítico", "Revisar mix e ruptura", "Sem meta", "Definir meta", "Sem ação" )
+		displayFolder: 04 Metas
+		lineageTag: e9533b5d-2555-4768-b71f-a6df2ed7928a
+
+	/// Cor semântica do status de meta.
+	measure 'Cor Status' = SWITCH ( [Status Meta], "Acima da meta", "#35C77E", "No ritmo", "#5A9CFF", "Atenção", "#F2B544", "Crítico", "#F06A5A", "#7F93AA" )
+		displayFolder: 09 Narrativa
+		lineageTag: 3d16c8dd-6367-4a17-a414-43ee35f27663
+
+	/// Cor do delta de crescimento da receita.
+	measure 'Cor Crescimento YTD' = IF ( [Crescimento YTD] < 0, "#F06A5A", "#35C77E" )
+		displayFolder: 09 Narrativa
+		lineageTag: b26f7f4d-326c-427a-8f1f-b8f71b94d0cb
+
+	/// Cor do delta de crescimento do lucro.
+	measure 'Cor Crescimento Lucro' = IF ( [Crescimento Lucro YTD] < 0, "#F06A5A", "#2CB1A6" )
+		displayFolder: 09 Narrativa
+		lineageTag: a0c1d974-2bfe-4fb7-8c2c-25cc34aeac7a
+
+	/// Cor do delta de margem.
+	measure 'Cor Variacao Margem' = IF ( [Variacao Margem pp] < 0, "#F06A5A", "#5A9CFF" )
+		displayFolder: 09 Narrativa
+		lineageTag: 2b57c24d-bf94-4ded-bbc2-8d64865d0843
+
+	/// Cor do gap contra a meta.
+	measure 'Cor Gap' = IF ( [Gap Meta YTD] < 0, "#F06A5A", "#35C77E" )
+		displayFolder: 09 Narrativa
+		lineageTag: b0dac2b3-896b-43c7-844f-49e57a46ec19
+
+	/// Cor do delta de itens.
+	measure 'Cor Crescimento Itens' = IF ( [Crescimento Itens YTD] < 0, "#F06A5A", "#2CB1A6" )
+		displayFolder: 09 Narrativa
+		lineageTag: f490ac4b-5417-4aa5-9587-b6b83531056b
+
+	/// Cor do delta de preço médio.
+	measure 'Cor Crescimento Preco' = IF ( [Crescimento Preco YTD] < 0, "#F06A5A", "#5A9CFF" )
+		displayFolder: 09 Narrativa
+		lineageTag: ae0b2d50-372e-43fb-9729-d19411e82219
+
+	/// Cor do delta de meta.
+	measure 'Cor Crescimento Meta' = IF ( [Crescimento Meta YTD] < 0, "#F06A5A", "#F2B544" )
+		displayFolder: 09 Narrativa
+		lineageTag: eacbe378-833f-463e-ae82-d4b9fbac35ea
+
+	/// Cor do delta de produtividade por m².
+	measure 'Cor Crescimento m2' = IF ( [Crescimento Receita m2] < 0, "#F06A5A", "#2CB1A6" )
+		displayFolder: 09 Narrativa
+		lineageTag: d57a444f-85e0-4aed-8d5f-517c5ef00d85
+
+	/// Cor do delta de atingimento.
+	measure 'Cor Variacao Atingimento' = IF ( [Variacao Atingimento pp] < 0, "#F06A5A", "#5A9CFF" )
+		displayFolder: 09 Narrativa
+		lineageTag: c1a011d5-d817-45a5-9a7d-91074797d02b
+
+	/// Cor do atingimento contra a meta.
+	measure 'Cor Atingimento' = IF ( [Atingimento YTD] < 1, "#F2B544", "#35C77E" )
+		displayFolder: 09 Narrativa
+		lineageTag: dcc613f9-d089-4c09-9d9f-90163be8bc6d
+
+	/// Texto dinâmico de atualização do modelo.
+	measure 'Texto Atualizacao' = "Atualizado em " & FORMAT ( NOW (), "dd/mm/yyyy hh:mm" )
+		displayFolder: 09 Narrativa
+		lineageTag: e11cc9c6-260b-4461-8a2e-272403dd7672
+
+	/// Texto dinâmico do período analisado.
+	measure 'Texto Periodo' = FORMAT ( DATE ( YEAR ( [Ultima Venda] ), 1, 1 ), "mmm" ) & " – " & FORMAT ( [Ultima Venda], "mmm yyyy" )
+		displayFolder: 09 Narrativa
+		lineageTag: bfc5e5b7-7042-4221-aa47-3747ac5d9cc6
+
+	/// Texto dinâmico do resumo de lojas acima da meta.
+	measure 'Texto Meta Lojas' = "Meta 100% · " & [Lojas Acima da Meta] & " lojas acima"
+		displayFolder: 09 Narrativa
+		lineageTag: 52383887-ca1d-4c31-9e06-9d547994bada
+
+	/// Leitura executiva dinâmica do ciclo.
+	measure 'Leitura Visao Executiva' = "Receita de R$ " & FORMAT ( [Receita YTD] / 1000000, "#,##0.0" ) & " mi no ciclo, " & FORMAT ( [Crescimento YTD], "+0.0%;-0.0%" ) & " vs. 2025. Margem de " & FORMAT ( [Margem YTD], "0.0%" ) & " (" & FORMAT ( [Variacao Margem pp], "+0.0;-0.0" ) & " p.p.). " & IF ( ISFILTERED ( Lojas[Regiao] ), "Região " & CONCATENATEX ( VALUES ( Lojas[Regiao] ), Lojas[Regiao], ", " ) & ". ", [Nome Top2 Regioes] & " concentram " & FORMAT ( [Participacao Top2 Regioes], "0.0%" ) & " da receita. " ) & IF ( ISFILTERED ( Canais[Canal] ), "Canal " & CONCATENATEX ( VALUES ( Canais[Canal] ), Canais[Canal], ", " ) & ".", "Mix digital de " & FORMAT ( [Participacao Digital YTD], "0.0%" ) & "." )
+		displayFolder: 09 Narrativa
+		lineageTag: 7064753b-7997-4752-b8c2-40dbb50ba7da
+
+	/// Leitura dinâmica da página de lojas.
+	measure 'Leitura Lojas' = "Das " & [Lojas na Rede] & " lojas, " & [Lojas Acima da Meta] & " superam 100% da meta e " & [Lojas Acima 95] & " ficam acima de 95%. O formato " & [Formato Mais Produtivo] & " lidera produtividade, com R$ " & FORMAT ( [Produtividade Formato Lider], "#,##0" ) & "/m². Exigem plano: " & [Nome Top2 Piores Lojas] & "."
+		displayFolder: 09 Narrativa
+		lineageTag: 974f33f9-14fb-4192-9d32-2a3484607566
+
+	/// Leitura dinâmica da página de produtos.
+	measure 'Leitura Produtos' = "O produto " & [Nome Top Produto] & " concentra " & FORMAT ( [Participacao Top Produto], "0.0%" ) & " da receita. A categoria " & [Nome Top Categoria] & " lidera o mix com " & FORMAT ( [Participacao Top Categoria], "0.0%" ) & ". Vestuário tem a maior margem (" & FORMAT ( [Margem Vestuario], "0.0%" ) & "), mas representa " & FORMAT ( [Participacao Vestuario], "0.0%" ) & " da receita."
+		displayFolder: 09 Narrativa
+		lineageTag: f7a529a1-068a-4911-bb1d-ea9c0a7c23a5
+
+	/// Leitura dinâmica da página de metas.
+	measure 'Leitura Metas' = "Atingimento de " & FORMAT ( [Atingimento YTD], "0.0%" ) & " no ciclo, " & FORMAT ( [Variacao Atingimento pp], "+0.0;-0.0" ) & " p.p. vs. 2025. " & IF ( [Gap Meta YTD] < 0, "O gap de R$ " & FORMAT ( -[Gap Meta YTD] / 1000, "#,##0" ) & " mil está concentrado em " & [Nome Top2 Gap] & ". ", "A rede está R$ " & FORMAT ( [Gap Meta YTD] / 1000, "#,##0" ) & " mil acima da meta. " ) & [Lojas Acima da Meta] & " lojas já superaram a meta."
+		displayFolder: 09 Narrativa
+		lineageTag: 2769977c-f285-4460-a6af-d62100ecb880
+
+	/// Texto dinâmico de pontos de atenção e plano de ação.
+	measure 'Texto Pontos Atencao' = "PONTOS DE ATENÇÃO · " & [Nome Top2 Piores Lojas] & " · Gap combinado: " & FORMAT ( [Gap Top2 Piores], "R$ #,##0;-R$ #,##0" ) & " · AÇÃO: revisar mix e ruptura nas unidades abaixo da meta."
+		displayFolder: 09 Narrativa
+		lineageTag: baa2c1a5-e93a-4b54-8bf6-40ac1c7fabea
+
+	column ID
+		dataType: string
+		isHidden
+		lineageTag: 715e1d8a-b35b-5505-b7c1-9f08e4b5d882
+		summarizeBy: none
+		sourceColumn: ID
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 12ef2be6-a977-5454-b3e6-421b6ad5c11c
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Loja
+		dataType: string
+		isHidden
+		lineageTag: 4f3ad382-c6e6-5e58-9171-5be1bf3227b4
+		summarizeBy: none
+		sourceColumn: Loja
+
+	column Produto
+		dataType: string
+		isHidden
+		lineageTag: 83694836-c02c-537e-b1be-120cf7e4c486
+		summarizeBy: none
+		sourceColumn: Produto
+
+	column Canal
+		dataType: string
+		isHidden
+		lineageTag: 726b63f4-4789-5130-a1ac-249ec5f30368
+		summarizeBy: none
+		sourceColumn: Canal
+
+	column Quantidade
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 640377ca-b411-54ba-aac1-51725608f8e0
+		summarizeBy: sum
+		sourceColumn: Quantidade
+
+	column ReceitaBRL
+		dataType: decimal
+		isHidden
+		formatString: R$ #,##0.00
+		lineageTag: 4d3cf8b7-6984-53fc-89fa-7dbfafa82372
+		summarizeBy: sum
+		sourceColumn: ReceitaBRL
+
+	column CustoBRL
+		dataType: decimal
+		isHidden
+		formatString: R$ #,##0.00
+		lineageTag: 07a7c23a-3cdb-5e39-842a-ffd979c4191f
+		summarizeBy: sum
+		sourceColumn: CustoBRL
+
+	partition Vendas = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "\vendas.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipado = Table.TransformColumnTypes(Cabecalho,{{"ID", type text}, {"Data", type date}, {"Loja", type text}, {"Produto", type text}, {"Canal", type text}, {"Quantidade", Int64.Type}, {"ReceitaBRL", Currency.Type}, {"CustoBRL", Currency.Type}}, "en-US")
+				in
+				    Tipado
+

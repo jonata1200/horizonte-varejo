@@ -1,0 +1,33 @@
+SKU;Produto;Categoria;Marca;PrecoUnitario;CustoUnitario
+ALI-001;Arroz Agulhinha 5 kg;Alimentos;Aurora;32.90;22.37
+ALI-002;Feijao Carioca 1 kg;Alimentos;Vale Verde;8.49;5.94
+ALI-003;Cafe Torrado e Moido 500 g;Alimentos;Aurora;18.99;12.15
+ALI-004;Acucar Refinado 1 kg;Alimentos;Global;5.49;3.95
+ALI-005;Oleo de Soja 900 ml;Alimentos;Forte;7.99;5.67
+ALI-006;Macarrao Espaguete 500 g;Alimentos;Global;4.49;3.10
+ALI-007;Leite Integral 1 L;Alimentos;Vale Verde;5.29;3.91
+ALI-008;Iogurte Natural 170 g;Alimentos;Vale Verde;3.49;2.30
+BEB-001;Refrigerante Cola 2 L;Bebidas;Estrela;8.99;5.57
+BEB-002;Cerveja Pilsen 350 ml;Bebidas;Forte;3.49;2.09
+BEB-003;Agua Mineral 1,5 L;Bebidas;Horizonte;2.49;1.37
+BEB-004;Suco de Uva Integral 1 L;Bebidas;Vale Verde;12.90;8.64
+BEB-005;Energetico 473 ml;Bebidas;Estrela;9.99;5.79
+BEB-006;Vinho Tinto Reserva 750 ml;Bebidas;Aurora;45.90;29.38
+LIM-001;Detergente Neutro 500 ml;Limpeza;Cedro;2.99;1.82
+LIM-002;Sabao em Po 1,6 kg;Limpeza;Cedro;18.99;12.34
+LIM-003;Desinfetante 1 L;Limpeza;Bella Vita;6.99;4.40
+LIM-004;Papel Toalha 2 rolos;Limpeza;Bella Vita;5.49;3.62
+LIM-005;Alcool 70% 500 ml;Limpeza;Cedro;4.59;2.71
+LIM-006;Amaciante 2 L;Limpeza;Bella Vita;12.90;8.26
+HIG-001;Shampoo 350 ml;Higiene;Bella Vita;18.99;10.82
+HIG-002;Sabonete 90 g;Higiene;Bella Vita;2.59;1.42
+HIG-003;Creme Dental 90 g;Higiene;Bella Vita;4.49;2.69
+HIG-004;Desodorante Aerosol 150 ml;Higiene;Bella Vita;15.99;9.27
+HIG-005;Papel Higienico 12 rolos;Higiene;Horizonte;26.99;18.35
+HIG-006;Fralda Descartavel 30 un;Higiene;Horizonte;42.90;30.03
+ELE-001;Fone Bluetooth;Eletro;Estrela;129.90;80.54
+ELE-002;Liquidificador 2 L;Eletro;Estrela;189.90;125.33
+ELE-003;Air Fryer 4 L;Eletro;Estrela;349.90;248.43
+VES-001;Camiseta Algodao;Vestuario;Horizonte;39.90;20.75
+VES-002;Meia Kit 3 pares;Vestuario;Horizonte;24.90;11.95
+VES-003;Bermuda Sarja;Vestuario;Horizonte;79.90;39.95
