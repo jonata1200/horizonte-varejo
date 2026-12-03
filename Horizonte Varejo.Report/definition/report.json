@@ -52,6 +52,11 @@
       "type": "RegisteredResources",
       "items": [
         {
+          "name": "brazil-regions.svg",
+          "path": "brazil-regions.svg",
+          "type": "Image"
+        },
+        {
           "name": "horizonte-logo.svg",
           "path": "horizonte-logo.svg",
           "type": "Image"
@@ -62,8 +67,8 @@
           "type": "CustomTheme"
         },
         {
-          "name": "brazil-regions.svg",
-          "path": "brazil-regions.svg",
+          "name": "brazil-regions-page.svg",
+          "path": "brazil-regions-page.svg",
           "type": "Image"
         }
       ]

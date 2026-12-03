@@ -68,7 +68,7 @@ Regras: no máximo dois pesos por bloco; títulos de visual em caixa alta apenas
 ## 4. Grid e layout
 
 - Canvas **1600 × 900 px**.
-- Sidebar **208 px**; área de conteúdo **1336 px** (x = 232 a 1568).
+- A **Visão Executiva** usa a largura total (conteúdo de 1552 px, x = 24 a 1576), sem sidebar. As demais páginas mantêm sidebar **208 px** e conteúdo **1336 px** (x = 232 a 1568).
 - Gutter **16 px**; margem direita **24 px**.
 - Raio de card **8 px**; raio de botão **6 px**.
 - Linhas principais:
@@ -81,11 +81,17 @@ Regras: no máximo dois pesos por bloco; títulos de visual em caixa alta apenas
 
 ### Componentes
 
-**Sidebar**
+**Sidebar (páginas 2–4)**
 - Logo Horizonte Varejo em SVG (176 × 44 px), com tagline “Inteligência comercial”.
 - Navegação: quatro itens, 38 px de altura, 46 px de passo; item ativo com barra verde de 3 px e texto branco.
 - **Mapa de regiões:** SVG local do Brasil, 176 × 170 px, com as cinco regiões coloridas (N, NE, CO, SE, S).
 - **Filtro de região:** lista de cinco regiões sincronizada entre as páginas (`syncGroup: Regiao`).
+
+**Visão Executiva (sem sidebar)**
+- Header, KPIs e faixa de leitura partem de x = 24 e ocupam 1552 px.
+- Coluna esquerda: **Receita realizada vs. meta** (280–580 px) e **Receita por região** (582–862 px).
+- Coluna direita: **mapa do Brasil em tela cheia** (x = 824–1552), com botões de região N, NE, CO, SE e S e o botão **Todas**.
+- Os botões de região são visuais `actionButton` com link para bookmarks de página que filtram `Lojas[Regiao]`.
 - Mini KPI: atingimento do ciclo (card de 160 × 78 px).
 - Textos dinâmicos: meta 100% / lojas acima, período analisado e atualização.
 - Bloco de período, fonte e responsável.
@@ -123,8 +129,9 @@ Regras: no máximo dois pesos por bloco; títulos de visual em caixa alta apenas
 
 **Mapa local**
 - SVG de 320 × 300 gerado a partir da malha simplificada dos estados, com as cinco regiões coloridas.
-- Fundo transparente; sem dependência de Bing/Azure Maps.
-- A interação de região fica na lista sincronizada abaixo; o mapa serve de contexto visual e reforça a leitura geográfica.
+- Na Visão Executiva, o SVG é composto em uma arte de 1600 × 900 e aplicado como **imagem de fundo da página**, sem visual de imagem por cima.
+- Fundo transparente; sem dependência de Bing/Azure Maps e sem pop-up de depreciação.
+- Cinco botões de região (N, NE, CO, SE, S) ficam sobre o mapa e aplicam bookmarks de página que filtram `Lojas[Regiao]`; **Todas** limpa o filtro. O SVG permanece como contexto geográfico e não intercepta cliques.
 
 **Filtros em lista**
 - Checkboxes com fundo `#111E30`, borda `#1E2F47` e raio 6 px.
@@ -178,7 +185,7 @@ Evitar: pizza com muitas fatias, eixos duplos sem necessidade, rótulos de dados
 
 ## 8. Manutenção do tema
 
-O tema fica em `Horizonte Varejo.Report/StaticResources/RegisteredResources/HorizonteCorporate.json` e é referenciado em `report.json`. A logo e o mapa local ficam na mesma pasta `RegisteredResources`.
+O tema fica em `Horizonte Varejo.Report/StaticResources/RegisteredResources/HorizonteCorporate.json` e é referenciado em `report.json`. A logo, o mapa local (`brazil-regions.svg`) e a arte de fundo da Visão Executiva (`brazil-regions-page.svg`) ficam na mesma pasta `RegisteredResources`.
 
 Checklist antes de publicar:
 

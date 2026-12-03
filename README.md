@@ -39,20 +39,20 @@ O painel é a camada de leitura executiva do ERP, com consolidação **D-1** e c
 
 | Página | Pergunta de negócio | Principais recursos |
 |---|---|---|
-| **Visão Executiva** | Como a rede está fechando o ciclo? | 4 KPIs, leitura dinâmica, receita x meta, mix de canais, receita por região e produtos por receita. |
+| **Visão Executiva** | Como a rede está fechando o ciclo? | 4 KPIs, leitura dinâmica, receita realizada vs. meta, receita por região e mapa do Brasil clicável por região, em tela cheia e sem sidebar. |
 | **Lojas & Regiões** | Quais unidades puxam o resultado? | Ranking, dispersão receita x produtividade com legenda por formato, matriz região x formato e detalhe das unidades. |
 | **Produtos & Categorias** | Qual mix sustenta receita e margem? | Receita e margem por categoria, receita por marca, matriz categoria x canal e desempenho por produto. |
 | **Metas & Performance** | Onde está o gap e qual o plano? | Meta, realizado, gap, atingimento, gauge, gap por loja, pontos de atenção e plano de ação com coluna **Ação Recomendada**. |
 
 ### Filtros
 
-- **Mapa de regiões local:** SVG do Brasil na sidebar, com as cinco regiões coloridas.
-- **Filtro de região sincronizado:** lista de regiões abaixo do mapa; a seleção é sincronizada entre as quatro páginas por `syncGroup`.
+- **Mapa do Brasil clicável:** SVG local do Brasil em tela cheia na Visão Executiva; as siglas N, NE, CO, SE e S são botões que filtram a página por região.
+- **Bookmarks de região:** cada botão do mapa aplica um bookmark de página que filtra `Lojas[Regiao]`; o botão **Todas** remove o filtro. Nas demais páginas, a lista de regiões continua sincronizada por `syncGroup`.
 - **Filtros em lista com seleção múltipla:** Formato, Cidade, Categoria, Marca e Canal, com checkboxes e rótulos legíveis.
 - **Slicers sincronizados:** Formato (páginas 1, 2 e 4), Cidade (2 e 4), Categoria (1 e 3) e Canal (1 e 3).
 - **Narrativa dinâmica:** as frases de leitura são medidas DAX e reagem aos filtros; não há números fixos nos textos.
 
-> O mapa é um SVG local porque o Bing Maps está em descontinuação e o Azure Maps exige conta/chave e serviço online. A seleção de região é feita pela lista sincronizada logo abaixo do mapa, mantendo o relatório offline, portátil e sem pop-up de depreciação.
+> O mapa é um SVG local aplicado como imagem de fundo da página, porque o Bing Maps está em descontinuação e o Azure Maps exige conta/chave e serviço online. Os botões de região ficam sobre o mapa e aplicam bookmarks de filtro, mantendo o relatório offline, portátil e sem pop-up de depreciação.
 
 ---
 
@@ -100,7 +100,7 @@ O relatório usa uma linguagem visual corporativa escura, com mapa local, logo p
 
 | Elemento | Especificação |
 |---|---|
-| Canvas | 1600 × 900 px; sidebar de 208 px; área de conteúdo de 1336 px. |
+| Canvas | 1600 × 900 px. A Visão Executiva usa a largura total (conteúdo de 1552 px, sem sidebar); as demais páginas mantêm sidebar de 208 px e conteúdo de 1336 px. |
 | Grid | Gutter de 16 px; cards com raio de 8 px; margem de 24 px. |
 | Fundo | `#0A1220` (canvas), `#0D1726` (sidebar), `#111E30` (cards). |
 | Texto | `#F2F6FC` (primário), `#C7D3E2` (secundário), `#9DAEC4` (apoio), `#8FA3BA` (metadados). |
@@ -184,9 +184,9 @@ O modelo TMDL importa com **6 tabelas**, **8 relacionamentos** e **87 medidas**.
 
 ## 8. Limitações conhecidas
 
-- O mapa é um **SVG local** com a lista de regiões sincronizada abaixo; o clique é na lista, não no polígono do mapa. Mapas nativos interativos (Bing/Filled Map) estão em descontinuação; o Azure Maps exige conta/chave e serviço online. Se você tiver uma conta Azure Maps, a troca é direta.
-- Os filtros são listas com checkboxes (não tiles com ícones). Eles são legíveis, multisseleção e sincronizados.
-- A Visão Executiva ainda mostra a tabela completa de 32 SKUs; em uma próxima revisão, o ideal é um Top 8/10 e deixar o catálogo completo na página de Produtos.
+- O mapa é um **SVG local** aplicado como imagem de fundo da página. O clique é feito pelos botões de região (N, NE, CO, SE, S) posicionados sobre o mapa, que aplicam bookmarks de filtro; o polígono em si não é um visual nativo clicável. Mapas nativos interativos (Bing/Filled Map) estão em descontinuação; o Azure Maps exige conta/chave e serviço online. Se você tiver uma conta Azure Maps, a troca é direta.
+- Os filtros são listas com checkboxes (não tiles com ícones). Eles são legíveis, multisseleção e sincronizados nas páginas que mantêm a sidebar.
+- A Visão Executiva não tem sidebar, mix de canais nem tabela de produtos; o foco é a leitura executiva e o mapa por região.
 - O layout é desktop 1600 × 900; não há layout mobile dedicado.
 - O ciclo é um retrato de 2026: o filtro visual do combo e os textos de ciclo continuam fixos no ano corrente. Para virar um template plurianual, o próximo passo é um flag `CicloAtual` na `Calendario` e um slicer de período.
 
@@ -204,12 +204,14 @@ O modelo TMDL importa com **6 tabelas**, **8 relacionamentos** e **87 medidas**.
 
 ## 10. Versão
 
-**v2.0.0** — ciclo 2026, revisão de confiabilidade, acessibilidade e visual.
+**v2.1.0** — ciclo 2026, Visão Executiva redesenhada e mapa clicável por região.
 
+- Visão Executiva sem sidebar, sem mix de canais e sem tabela de produtos; dois gráficos à esquerda e mapa do Brasil à direita.
+- Mapa do Brasil em tela cheia como imagem de fundo da página, com botões de região que aplicam bookmarks de filtro.
 - Metas alocadas por loja × mês × canal × produto.
 - Auto date/time removido; modelo com 6 tabelas e 8 relacionamentos.
 - Narrativa dinâmica, período e atualização dinâmicos.
-- Logo Horizonte Varejo em SVG, mapa local do Brasil e filtro de região sincronizado.
+- Logo Horizonte Varejo em SVG, mapa local do Brasil clicável por região e filtro de região sincronizado nas demais páginas.
 - Filtros em lista com checkboxes e sincronização entre páginas.
 - Dados com exceções realistas e plano de ação com ação recomendada.
 - Prints, Setup.ps1, documentação revisada e repositório Git.
