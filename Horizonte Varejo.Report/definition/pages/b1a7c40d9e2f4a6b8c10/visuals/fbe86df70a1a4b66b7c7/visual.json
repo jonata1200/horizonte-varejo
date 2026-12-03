@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Clique na sigla da região para filtrar o painel",
+                    "value": "Passe o mouse sobre a região e marque a caixa ao lado para filtrar",
                     "textStyle": {
                       "fontFamily": "'Segoe UI'",
                       "fontSize": "7.5pt",
@@ -152,7 +152,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Clique na sigla da região para filtrar o painel'"
+                  "Value": "'Passe o mouse sobre a região e marque a caixa ao lado para filtrar'"
                 }
               }
             }

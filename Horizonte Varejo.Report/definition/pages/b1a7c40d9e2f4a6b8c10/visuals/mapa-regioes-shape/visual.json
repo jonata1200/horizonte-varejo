@@ -1,83 +1,148 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "ea2e7d50d0d9456cbac5",
+  "name": "mapa-regioes-shape",
   "position": {
-    "x": 1292,
-    "y": 497,
-    "z": 30,
-    "height": 38,
-    "width": 84,
-    "tabOrder": 7000
+    "x": 884,
+    "y": 332,
+    "z": 1,
+    "width": 480,
+    "height": 490,
+    "tabOrder": 50
   },
   "visual": {
-    "visualType": "actionButton",
+    "visualType": "shapeMap",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lojas"
+                    }
+                  },
+                  "Property": "Regiao"
+                }
+              },
+              "queryRef": "Lojas.Regiao",
+              "nativeQueryRef": "Regiao",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
     "objects": {
       "shape": [
         {
           "properties": {
-            "tileShape": {
+            "datasourceType": {
               "expr": {
                 "Literal": {
-                  "Value": "'rectangleRounded'"
+                  "Value": "'file_upload'"
+                }
+              }
+            },
+            "map": {
+              "geoJson": {
+                "type": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'shared'"
+                    }
+                  }
+                },
+                "name": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'brazil-regions.topo'"
+                    }
+                  }
+                },
+                "content": {
+                  "expr": {
+                    "ResourcePackageItem": {
+                      "PackageName": "ShapeMap",
+                      "PackageType": 2,
+                      "ItemName": "brazil-regions.topo"
+                    }
+                  }
+                }
+              }
+            },
+            "projectionEnum": {
+              "expr": {
+                "Literal": {
+                  "Value": "'mercator'"
                 }
               }
             }
           }
         }
       ],
-      "fill": [
+      "dataPoint": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fillColor": {
+            "fill": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#16283E'"
+                      "Value": "'#35C77E'"
                     }
                   }
                 }
               }
             },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#35C77E'"
+                    }
+                  }
                 }
               }
             }
           }
         }
       ],
-      "outline": [
+      "defaultColors": [
         {
           "properties": {
-            "show": {
+            "defaultShow": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "lineColor": {
+            "defaultColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E2F47'"
+                      "Value": "'#35C77E'"
                     }
                   }
                 }
               }
             },
-            "weight": {
+            "borderColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0A1220'"
+                    }
+                  }
+                }
+              }
+            },
+            "borderThickness": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
@@ -87,59 +152,13 @@
           }
         }
       ],
-      "text": [
+      "legend": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'NE'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#F2F6FC'"
-                    }
-                  }
-                }
-              }
-            },
-            "horizontalAlignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Center'"
-                }
-              }
-            },
-            "verticalAlignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Middle'"
+                  "Value": "false"
                 }
               }
             }
@@ -148,47 +167,6 @@
       ]
     },
     "visualContainerObjects": {
-      "visualLink": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "type": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Bookmark'"
-                }
-              }
-            },
-            "bookmark": {
-              "expr": {
-                "Literal": {
-                  "Value": "'a1000000000000000002'"
-                }
-              }
-            },
-            "tooltip": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Filtrar região Nordeste'"
-                }
-              }
-            },
-            "enabledTooltip": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Filtrar região Nordeste'"
-                }
-              }
-            }
-          }
-        }
-      ],
       "background": [
         {
           "properties": {
@@ -307,7 +285,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filtrar região Nordeste'"
+                  "Value": "'Mapa do Brasil por região. Passe o mouse para ver o nome da região.'"
                 }
               }
             }

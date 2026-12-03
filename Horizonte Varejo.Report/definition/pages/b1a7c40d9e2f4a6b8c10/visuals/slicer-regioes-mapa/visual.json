@@ -1,93 +1,55 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "9f58b0f47a1f4924805b",
+  "name": "slicer-regioes-mapa",
   "position": {
-    "x": 1149,
-    "y": 741,
-    "z": 30,
-    "height": 38,
-    "width": 84,
-    "tabOrder": 7000
+    "x": 1370,
+    "y": 332,
+    "z": 20,
+    "width": 200,
+    "height": 230,
+    "tabOrder": 55
   },
   "visual": {
-    "visualType": "actionButton",
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lojas"
+                    }
+                  },
+                  "Property": "Regiao"
+                }
+              },
+              "queryRef": "Lojas.Regiao",
+              "nativeQueryRef": "Regiao",
+              "active": true,
+              "displayName": "Região"
+            }
+          ]
+        }
+      }
+    },
     "objects": {
-      "shape": [
+      "data": [
         {
           "properties": {
-            "tileShape": {
+            "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'rectangleRounded'"
+                  "Value": "'Basic'"
                 }
               }
             }
           }
         }
       ],
-      "fill": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fillColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#16283E'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "outline": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1E2F47'"
-                    }
-                  }
-                }
-              }
-            },
-            "weight": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "text": [
+      "header": [
         {
           "properties": {
             "show": {
@@ -100,18 +62,49 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'S'"
+                  "Value": "'Regiões'"
                 }
               }
             },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C7D3E2'"
+                    }
+                  }
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI Semibold'"
+                  "Value": "'Segoe UI'"
                 }
               }
             },
-            "fontSize": {
+            "textSize": {
               "expr": {
                 "Literal": {
                   "Value": "9D"
@@ -123,23 +116,54 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F2F6FC'"
+                      "Value": "'#C7D3E2'"
                     }
                   }
                 }
               }
             },
-            "horizontalAlignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Center'"
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#111E30'"
+                    }
+                  }
                 }
               }
             },
-            "verticalAlignment": {
+            "padding": {
               "expr": {
                 "Literal": {
-                  "Value": "'Middle'"
+                  "Value": "3D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "singleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "strictSingleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectAllCheckboxEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -148,7 +172,7 @@
       ]
     },
     "visualContainerObjects": {
-      "visualLink": [
+      "background": [
         {
           "properties": {
             "show": {
@@ -158,44 +182,21 @@
                 }
               }
             },
-            "type": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Bookmark'"
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#111E30'"
+                    }
+                  }
                 }
               }
             },
-            "bookmark": {
+            "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "'a1000000000000000005'"
-                }
-              }
-            },
-            "tooltip": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Filtrar região Sul'"
-                }
-              }
-            },
-            "enabledTooltip": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Filtrar região Sul'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "background": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "0.0D"
                 }
               }
             }
@@ -208,7 +209,32 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E2F47'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6L"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
                 }
               }
             }
@@ -273,28 +299,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
+                  "Value": "6L"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
+                  "Value": "6L"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
+                  "Value": "8L"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
+                  "Value": "8L"
                 }
               }
             }
@@ -303,17 +329,14 @@
       ],
       "general": [
         {
-          "properties": {
-            "altText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Filtrar região Sul'"
-                }
-              }
-            }
-          }
+          "properties": {}
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "Regiao",
+      "fieldChanges": true,
+      "filterChanges": true
     },
     "drillFilterOtherVisuals": true
   }

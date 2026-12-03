@@ -39,20 +39,20 @@ O painel é a camada de leitura executiva do ERP, com consolidação **D-1** e c
 
 | Página | Pergunta de negócio | Principais recursos |
 |---|---|---|
-| **Visão Executiva** | Como a rede está fechando o ciclo? | 4 KPIs, leitura dinâmica, receita realizada vs. meta, receita por região e mapa do Brasil clicável por região, em tela cheia e sem sidebar. |
+| **Visão Executiva** | Como a rede está fechando o ciclo? | 4 KPIs, leitura dinâmica, receita realizada vs. meta, receita por região e mapa do Brasil por região com nome no hover e filtro por caixas de seleção, em tela cheia e sem sidebar. |
 | **Lojas & Regiões** | Quais unidades puxam o resultado? | Ranking, dispersão receita x produtividade com legenda por formato, matriz região x formato e detalhe das unidades. |
 | **Produtos & Categorias** | Qual mix sustenta receita e margem? | Receita e margem por categoria, receita por marca, matriz categoria x canal e desempenho por produto. |
 | **Metas & Performance** | Onde está o gap e qual o plano? | Meta, realizado, gap, atingimento, gauge, gap por loja, pontos de atenção e plano de ação com coluna **Ação Recomendada**. |
 
 ### Filtros
 
-- **Mapa do Brasil clicável:** SVG local do Brasil em tela cheia na Visão Executiva; as siglas N, NE, CO, SE e S são botões que filtram a página por região.
-- **Bookmarks de região:** cada botão do mapa aplica um bookmark de página que filtra `Lojas[Regiao]`; o botão **Todas** remove o filtro. Nas demais páginas, a lista de regiões continua sincronizada por `syncGroup`.
+- **Mapa do Brasil por região:** visual Shape Map nativo com TopoJSON das cinco regiões; todas as regiões em verde e o nome da região aparece ao passar o mouse.
+- **Filtro por região:** caixas de seleção ao lado do mapa, sincronizadas com as demais páginas por `syncGroup`. O mapa também cross-filtra a página ao clicar em uma região.
 - **Filtros em lista com seleção múltipla:** Formato, Cidade, Categoria, Marca e Canal, com checkboxes e rótulos legíveis.
 - **Slicers sincronizados:** Formato (páginas 1, 2 e 4), Cidade (2 e 4), Categoria (1 e 3) e Canal (1 e 3).
 - **Narrativa dinâmica:** as frases de leitura são medidas DAX e reagem aos filtros; não há números fixos nos textos.
 
-> O mapa é um SVG local aplicado como imagem de fundo da página, porque o Bing Maps está em descontinuação e o Azure Maps exige conta/chave e serviço online. Os botões de região ficam sobre o mapa e aplicam bookmarks de filtro, mantendo o relatório offline, portátil e sem pop-up de depreciação.
+> O mapa usa um **Shape Map nativo** com TopoJSON local das cinco regiões. Não depende de Bing/Azure e funciona offline. O hover mostra o nome da região; a seleção persistente é feita pelas caixas ao lado.
 
 ---
 
@@ -131,7 +131,7 @@ As regras detalhadas estão em [`docs/design-system.md`](docs/design-system.md).
 01 - Horizonte Varejo/
   Horizonte Varejo.pbip
   Horizonte Varejo.SemanticModel/   modelo TMDL (6 tabelas, 8 relacionamentos, 87 medidas)
-  Horizonte Varejo.Report/          relatório PBIR (4 páginas, visuais, tema, logo, mapa SVG)
+  Horizonte Varejo.Report/          relatório PBIR (4 páginas, visuais, tema, logo, mapa Shape Map)
   Data/                             CSVs sintéticos (vendas, lojas, produtos, metas, metas alocadas, calendário)
   docs/                             documentação, dicionário, design system e prints
   Setup.ps1                         ajusta o caminho dos CSVs
@@ -167,7 +167,7 @@ O modelo TMDL importa com **6 tabelas**, **8 relacionamentos** e **87 medidas**.
 - Auto date/time desligado; tabelas automáticas e relacionamento extra removidos.
 - Chaves de fato e tabela de metas alocadas ocultas.
 - Dinheiro migrado para decimal/currency.
-- Logo própria, mapa local e filtros em lista com seleção múltipla.
+- Logo própria, mapa Shape Map e filtros em lista com seleção múltipla.
 - 0 alt text → alt text em todos os visuais; tab order único; botões com nome acessível.
 - Contraste de metadados/eixos corrigido (`#8FA3BA`) e rótulos do donut em cor escura.
 - Status textual e ação recomendada garantem leitura sem depender de cor.
@@ -184,7 +184,7 @@ O modelo TMDL importa com **6 tabelas**, **8 relacionamentos** e **87 medidas**.
 
 ## 8. Limitações conhecidas
 
-- O mapa é um **SVG local** aplicado como imagem de fundo da página. O clique é feito pelos botões de região (N, NE, CO, SE, S) posicionados sobre o mapa, que aplicam bookmarks de filtro; o polígono em si não é um visual nativo clicável. Mapas nativos interativos (Bing/Filled Map) estão em descontinuação; o Azure Maps exige conta/chave e serviço online. Se você tiver uma conta Azure Maps, a troca é direta.
+- O mapa é um **Shape Map nativo** com TopoJSON local das cinco regiões. O hover mostra o nome da região; o clique cross-filtra a página e as caixas de seleção ao lado mantêm o filtro sincronizado com as demais páginas.
 - Os filtros são listas com checkboxes (não tiles com ícones). Eles são legíveis, multisseleção e sincronizados nas páginas que mantêm a sidebar.
 - A Visão Executiva não tem sidebar, mix de canais nem tabela de produtos; o foco é a leitura executiva e o mapa por região.
 - O layout é desktop 1600 × 900; não há layout mobile dedicado.
@@ -204,14 +204,14 @@ O modelo TMDL importa com **6 tabelas**, **8 relacionamentos** e **87 medidas**.
 
 ## 10. Versão
 
-**v2.1.0** — ciclo 2026, Visão Executiva redesenhada e mapa clicável por região.
+**v2.1.0** — ciclo 2026, Visão Executiva redesenhada e mapa por região com hover e caixas de seleção.
 
 - Visão Executiva sem sidebar, sem mix de canais e sem tabela de produtos; dois gráficos à esquerda e mapa do Brasil à direita.
-- Mapa do Brasil em tela cheia como imagem de fundo da página, com botões de região que aplicam bookmarks de filtro.
+- Mapa do Brasil com Shape Map nativo, regiões verdes, nome no hover e caixas de seleção sincronizadas.
 - Metas alocadas por loja × mês × canal × produto.
 - Auto date/time removido; modelo com 6 tabelas e 8 relacionamentos.
 - Narrativa dinâmica, período e atualização dinâmicos.
-- Logo Horizonte Varejo em SVG, mapa local do Brasil clicável por região e filtro de região sincronizado nas demais páginas.
+- Logo Horizonte Varejo em SVG, mapa Shape Map por região com hover e filtro sincronizado nas demais páginas.
 - Filtros em lista com checkboxes e sincronização entre páginas.
 - Dados com exceções realistas e plano de ação com ação recomendada.
 - Prints, Setup.ps1, documentação revisada e repositório Git.
