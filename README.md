@@ -47,9 +47,9 @@ O painel é a camada de leitura executiva do ERP, com consolidação **D-1** e c
 ### Filtros
 
 - **Mapa do Brasil por região:** visual Shape Map nativo com TopoJSON das cinco regiões; a região selecionada fica em verde claro, as demais em verde escuro, e o nome aparece ao passar o mouse.
-- **Filtro por região:** caixas de seleção ao lado do mapa, sincronizadas com as demais páginas por `syncGroup`. O mapa também cross-filtra a página ao clicar em uma região.
-- **Filtros em lista com seleção múltipla:** Formato, Cidade, Categoria, Marca e Canal, com checkboxes e rótulos legíveis.
-- **Slicers sincronizados:** Formato (páginas 1, 2 e 4), Cidade (2 e 4), Categoria (1 e 3) e Canal (1 e 3).
+- **Filtro por região:** caixas de seleção ao lado do mapa, todas marcadas por padrão; desmarque uma região para filtrar. As caixas são sincronizadas com as demais páginas por `syncGroup` e o mapa também cross-filtra ao clicar em uma região.
+- **Filtros em lista com seleção múltipla (páginas internas):** Formato, Cidade, Categoria, Marca e Canal, com checkboxes e rótulos legíveis.
+- **Slicers sincronizados:** Formato (páginas 2 e 4), Cidade (2 e 4), Categoria (3) e Canal (3). A Visão Executiva mantém apenas o filtro de região ao lado do mapa.
 - **Narrativa dinâmica:** as frases de leitura são medidas DAX e reagem aos filtros; não há números fixos nos textos.
 
 > O mapa usa um **Shape Map nativo** com TopoJSON local das cinco regiões. Não depende de Bing/Azure e funciona offline. O hover mostra o nome da região; a seleção persistente é feita pelas caixas ao lado. No Power BI, o item **Selecionar tudo** equivale a nenhuma seleção, então o slicer já abre com todas as regiões marcadas.

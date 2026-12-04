@@ -99,7 +99,7 @@ Regras: no máximo dois pesos por bloco; títulos de visual em caixa alta apenas
 
 **Header**
 - Eyebrow com ciclo, título e subtítulo.
-- Três filtros em lista com rótulo externo e seleção múltipla.
+- Logo no canto direito; sem filtros no cabeçalho da Visão Executiva.
 - Linha de atualização e divisor.
 
 **KPI**
@@ -131,11 +131,11 @@ Regras: no máximo dois pesos por bloco; títulos de visual em caixa alta apenas
 - TopoJSON local das cinco regiões (IBGE), 72 KB, com propriedades `name` iguais aos valores de `Lojas[Regiao]`.
 - Na Visão Executiva, o visual `shapeMap` ocupa a área à direita; a página usa fundo escuro sólido, sem imagem de mapa.
 - Fundo transparente; sem dependência de Bing/Azure Maps e sem pop-up de depreciação.
-- O mapa mostra todas as regiões em verde; o hover exibe o nome da região e o clique cross-filtra a página. O filtro persistente é feito pelo slicer de caixas ao lado, sincronizado por `syncGroup`.
+- O mapa mostra a região selecionada em verde claro e as demais em verde escuro; o hover exibe o nome da região e o clique cross-filtra a página. O filtro persistente é feito pelo slicer de caixas ao lado, sincronizado por `syncGroup`.
 
 **Filtros em lista**
 - Checkboxes com fundo `#111E30`, borda `#1E2F47` e raio 6 px.
-- Seleção múltipla; sem “select all” para manter o painel compacto.
+- Seleção múltipla; o filtro de regiões da Visão Executiva usa o item nativo **Selecionar tudo** e abre com todas as regiões marcadas.
 - Sincronização por `syncGroup` entre páginas.
 
 ---
