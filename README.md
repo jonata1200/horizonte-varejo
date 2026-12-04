@@ -100,9 +100,9 @@ O relatório usa uma linguagem visual corporativa escura, com mapa local, logo p
 
 | Elemento | Especificação |
 |---|---|
-| Canvas | 1600 × 900 px. A Visão Executiva usa a largura total (conteúdo de 1552 px, sem sidebar); as demais páginas mantêm sidebar de 208 px e conteúdo de 1336 px. |
+| Canvas | 1600 × 900 px. Todas as páginas usam a largura total (conteúdo de 1552 px, x = 24 a 1576, sem sidebar). |
 | Grid | Gutter de 16 px; cards com raio de 8 px; margem de 24 px. |
-| Fundo | `#0A1220` (canvas), `#0D1726` (sidebar), `#111E30` (cards). |
+| Fundo | `#0A1220` (canvas), `#111E30` (cards). |
 | Texto | `#F2F6FC` (primário), `#C7D3E2` (secundário), `#9DAEC4` (apoio), `#8FA3BA` (metadados). |
 | Acentos | Verde `#35C77E`, azul `#5A9CFF`, teal `#2CB1A6`, âmbar `#F2B544`, coral `#F06A5A`, violeta `#8B7CF6`. |
 | Tipografia | Segoe UI / Segoe UI Semibold; título de página 21 pt, KPI 26 pt, títulos de visual 10 pt, corpo 8–9 pt. |
@@ -185,8 +185,8 @@ O modelo TMDL importa com **6 tabelas**, **8 relacionamentos** e **87 medidas**.
 ## 8. Limitações conhecidas
 
 - O mapa é um **Shape Map nativo** com TopoJSON local das cinco regiões. O hover mostra o nome da região; o clique cross-filtra a página e as caixas de seleção ao lado mantêm o filtro sincronizado com as demais páginas.
-- Os filtros são listas com checkboxes (não tiles com ícones). Eles são legíveis, multisseleção e sincronizados nas páginas que mantêm a sidebar.
-- A Visão Executiva não tem sidebar, mix de canais nem tabela de produtos; o foco é a leitura executiva e o mapa por região.
+- Os filtros são listas com checkboxes (não tiles com ícones). Eles são legíveis, multisseleção e sincronizados entre as páginas internas.
+- Todas as páginas usam layout full-width, sem sidebar; a Visão Executiva não tem mix de canais nem tabela de produtos, com foco na leitura executiva e no mapa por região.
 - O layout é desktop 1600 × 900; não há layout mobile dedicado.
 - O ciclo é um retrato de 2026: o filtro visual do combo e os textos de ciclo continuam fixos no ano corrente. Para virar um template plurianual, o próximo passo é um flag `CicloAtual` na `Calendario` e um slicer de período.
 
@@ -206,7 +206,7 @@ O modelo TMDL importa com **6 tabelas**, **8 relacionamentos** e **87 medidas**.
 
 **v2.1.0** — ciclo 2026, Visão Executiva redesenhada e mapa por região com hover e caixas de seleção.
 
-- Visão Executiva sem sidebar, sem mix de canais e sem tabela de produtos; dois gráficos à esquerda e mapa do Brasil à direita.
+- Todas as páginas sem sidebar; Visão Executiva sem mix de canais e sem tabela de produtos, com dois gráficos à esquerda e mapa do Brasil à direita.
 - Mapa do Brasil com Shape Map nativo, regiões verdes, nome no hover e caixas de seleção sincronizadas.
 - Metas alocadas por loja × mês × canal × produto.
 - Auto date/time removido; modelo com 6 tabelas e 8 relacionamentos.

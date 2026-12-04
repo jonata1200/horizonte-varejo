@@ -19,7 +19,6 @@ Sistema visual do painel Horizonte Varejo. O objetivo é uma leitura executiva r
 | Token | Hex | Uso |
 |---|---|---|
 | `page` | `#0A1220` | Fundo do canvas. |
-| `sidebar` | `#0D1726` | Fundo da navegação. |
 | `card` | `#111E30` | Fundo de cards, gráficos e tabelas. |
 | `cardAlt` | `#0E1A2B` | Linha zebrada de tabelas. |
 | `raised` | `#16283E` | Estado ativo / destaque sutil. |
@@ -68,7 +67,7 @@ Regras: no máximo dois pesos por bloco; títulos de visual em caixa alta apenas
 ## 4. Grid e layout
 
 - Canvas **1600 × 900 px**.
-- A **Visão Executiva** usa a largura total (conteúdo de 1552 px, x = 24 a 1576), sem sidebar. As demais páginas mantêm sidebar **208 px** e conteúdo **1336 px** (x = 232 a 1568).
+- **Todas as páginas** usam a largura total (conteúdo de 1552 px, x = 24 a 1576), sem sidebar.
 - Gutter **16 px**; margem direita **24 px**.
 - Raio de card **8 px**; raio de botão **6 px**.
 - Linhas principais:
@@ -81,13 +80,12 @@ Regras: no máximo dois pesos por bloco; títulos de visual em caixa alta apenas
 
 ### Componentes
 
-**Sidebar (páginas 2–4)**
-- Logo Horizonte Varejo em SVG (176 × 44 px nas páginas internas; 228 × 57 px na Visão Executiva), com tagline “Inteligência comercial”.
-- Navegação: quatro itens, 38 px de altura, 46 px de passo; item ativo com barra verde de 3 px e texto branco.
-- **Mapa de regiões:** SVG local do Brasil, 176 × 170 px, com as cinco regiões coloridas, usado nas páginas internas.
-- **Filtro de região:** lista de cinco regiões sincronizada entre as páginas (`syncGroup: Regiao`).
+**Layout full-width (todas as páginas)**
+- Conteúdo de 1552 px, x = 24 a 1576, sem sidebar.
+- Cabeçalho, KPIs e faixas alinhados à esquerda.
+- Logo no canto direito da Visão Executiva; nas páginas internas, o título abre o conteúdo.
 
-**Visão Executiva (sem sidebar)**
+**Visão Executiva**
 - Header, KPIs e faixa de leitura partem de x = 24 e ocupam 1552 px.
 - Coluna esquerda: **Receita realizada vs. meta** (280–580 px) e **Receita por região** (582–862 px).
 - Coluna direita: **mapa do Brasil** (x = 884–1364) com **caixas de seleção de regiões** ao lado (x = 1370–1570).
@@ -192,6 +190,6 @@ Checklist antes de publicar:
 1. Rodar `powerbi-report-author validate`.
 2. Conferir os quatro KPIs de cada página com a base.
 3. Verificar se nenhum rótulo foi cortado (nomes longos de loja/produto).
-4. Conferir a ordem de tabulação, alt text e links de navegação.
+4. Conferir a ordem de tabulação e alt text.
 5. Revisar contraste e tamanho mínimo de fonte.
 6. Conferir se a seleção de região está sincronizada entre as páginas.
