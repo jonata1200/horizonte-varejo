@@ -44,11 +44,6 @@
           "name": "Fluent2-CY26SU10",
           "path": "BaseThemes/Fluent2-CY26SU10.json",
           "type": "BaseTheme"
-        },
-        {
-          "name": "brazil-regions.topo",
-          "path": "Shapemaps/brazil-regions.topo.json",
-          "type": "ShapeMap"
         }
       ]
     },
@@ -70,6 +65,11 @@
           "name": "HorizonteCorporate.json",
           "path": "HorizonteCorporate.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "brazil-regions.topo.json",
+          "path": "brazil-regions.topo.json",
+          "type": "ShapeMap"
         }
       ]
     }

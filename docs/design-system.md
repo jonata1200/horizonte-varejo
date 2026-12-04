@@ -185,7 +185,7 @@ Evitar: pizza com muitas fatias, eixos duplos sem necessidade, rótulos de dados
 
 ## 8. Manutenção do tema
 
-O tema fica em `Horizonte Varejo.Report/StaticResources/RegisteredResources/HorizonteCorporate.json` e é referenciado em `report.json`. A logo e o mapa local (`brazil-regions.svg`, usado nas demais páginas) ficam em `RegisteredResources`; o TopoJSON do mapa da Visão Executiva fica em `SharedResources/Shapemaps/brazil-regions.topo.json`.
+O tema fica em `Horizonte Varejo.Report/StaticResources/RegisteredResources/HorizonteCorporate.json` e é referenciado em `report.json`. A logo e o mapa local (`brazil-regions.svg`, usado nas demais páginas) ficam em `RegisteredResources`; o TopoJSON do mapa da Visão Executiva fica em `RegisteredResources/brazil-regions.topo.json`.
 
 Checklist antes de publicar:
 

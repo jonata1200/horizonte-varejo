@@ -46,7 +46,7 @@ O painel é a camada de leitura executiva do ERP, com consolidação **D-1** e c
 
 ### Filtros
 
-- **Mapa do Brasil por região:** visual Shape Map nativo com TopoJSON das cinco regiões; todas as regiões em verde e o nome da região aparece ao passar o mouse.
+- **Mapa do Brasil por região:** visual Shape Map nativo com TopoJSON das cinco regiões; a região selecionada fica em verde claro, as demais em verde escuro, e o nome aparece ao passar o mouse.
 - **Filtro por região:** caixas de seleção ao lado do mapa, sincronizadas com as demais páginas por `syncGroup`. O mapa também cross-filtra a página ao clicar em uma região.
 - **Filtros em lista com seleção múltipla:** Formato, Cidade, Categoria, Marca e Canal, com checkboxes e rótulos legíveis.
 - **Slicers sincronizados:** Formato (páginas 1, 2 e 4), Cidade (2 e 4), Categoria (1 e 3) e Canal (1 e 3).

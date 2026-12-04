@@ -50,23 +50,23 @@
                 "type": {
                   "expr": {
                     "Literal": {
-                      "Value": "'shared'"
+                      "Value": "'packaged'"
                     }
                   }
                 },
                 "name": {
                   "expr": {
                     "Literal": {
-                      "Value": "'brazil-regions.topo'"
+                      "Value": "'brazil-regions.topo.json'"
                     }
                   }
                 },
                 "content": {
                   "expr": {
                     "ResourcePackageItem": {
-                      "PackageName": "ShapeMap",
-                      "PackageType": 2,
-                      "ItemName": "brazil-regions.topo"
+                      "PackageName": "RegisteredResources",
+                      "PackageType": 1,
+                      "ItemName": "brazil-regions.topo.json"
                     }
                   }
                 }
@@ -90,7 +90,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#35C77E'"
+                      "Value": "'#66E3A6'"
                     }
                   }
                 }
@@ -101,7 +101,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#35C77E'"
+                      "Value": "'#66E3A6'"
                     }
                   }
                 }
@@ -125,7 +125,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#35C77E'"
+                      "Value": "'#1E6B4A'"
                     }
                   }
                 }
