@@ -82,7 +82,7 @@ Regras: no máximo dois pesos por bloco; títulos de visual em caixa alta apenas
 ### Componentes
 
 **Sidebar (páginas 2–4)**
-- Logo Horizonte Varejo em SVG (176 × 44 px), com tagline “Inteligência comercial”.
+- Logo Horizonte Varejo em SVG (176 × 44 px nas páginas internas; 228 × 57 px na Visão Executiva), com tagline “Inteligência comercial”.
 - Navegação: quatro itens, 38 px de altura, 46 px de passo; item ativo com barra verde de 3 px e texto branco.
 - **Mapa de regiões:** SVG local do Brasil, 176 × 170 px, com as cinco regiões coloridas, usado nas páginas internas.
 - **Filtro de região:** lista de cinco regiões sincronizada entre as páginas (`syncGroup: Regiao`).
@@ -92,7 +92,7 @@ Regras: no máximo dois pesos por bloco; títulos de visual em caixa alta apenas
 - Coluna esquerda: **Receita realizada vs. meta** (280–580 px) e **Receita por região** (582–862 px).
 - Coluna direita: **mapa do Brasil** (x = 884–1364) com **caixas de seleção de regiões** ao lado (x = 1370–1570).
 - As caixas são um slicer `Lojas[Regiao]` em modo lista, com `syncGroup = Regiao`; o mapa é um visual `shapeMap` com TopoJSON local.
-- Mini KPI: atingimento do ciclo (card de 160 × 78 px).
+- Mini KPI: atingimento do ciclo (card de 160 × 44 px).
 - Textos dinâmicos: meta 100% / lojas acima, período analisado e atualização.
 - Bloco de período, fonte e responsável.
 - Versão e marca de confidencialidade no rodapé.
@@ -103,7 +103,7 @@ Regras: no máximo dois pesos por bloco; títulos de visual em caixa alta apenas
 - Linha de atualização e divisor.
 
 **KPI**
-- Card de 322 × 102 px, barra de acento à esquerda (3 px), rótulo de 8,5–9 pt e valor de 26 pt.
+- Card de 259 × 102 px na Visão Executiva, barra de acento à esquerda (3 px), rótulo de 8,5–9 pt e valor de 26 pt; delta de 112 × 44 px no canto superior direito.
 - Delta no canto superior direito, em card transparente, com rótulo de 8 pt e valor de 11 pt.
 - Unidades: milhões para receita/lucro, milhares para gap, 0 casas para contagens e 1 casa para percentuais.
 - Cores de delta são medidas (`Cor Crescimento YTD`, `Cor Variacao Margem`, `Cor Gap` etc.), não hex fixos.

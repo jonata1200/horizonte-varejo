@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "logo-horizonte",
   "position": {
-    "x": 1400,
-    "y": 18,
+    "x": 1348,
+    "y": 14,
     "z": 6,
-    "width": 176,
-    "height": 44,
+    "width": 228,
+    "height": 57,
     "tabOrder": -1
   },
   "visual": {
