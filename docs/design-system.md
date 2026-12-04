@@ -103,7 +103,7 @@ Regras: no máximo dois pesos por bloco; títulos de visual em caixa alta apenas
 - Linha de atualização e divisor.
 
 **KPI**
-- Card de 259 × 102 px na Visão Executiva, barra de acento à esquerda (3 px), rótulo de 8,5–9 pt e valor de 26 pt; delta de 112 × 44 px no canto superior direito.
+- Card de 370 × 102 px na Visão Executiva, barra de acento à esquerda (3 px), rótulo de 8,5–9 pt e valor de 26 pt; delta de 104–144 × 44 px, com largura ajustada ao texto, no canto superior direito.
 - Delta no canto superior direito, em card transparente, com rótulo de 8 pt e valor de 11 pt.
 - Unidades: milhões para receita/lucro, milhares para gap, 0 casas para contagens e 1 casa para percentuais.
 - Cores de delta são medidas (`Cor Crescimento YTD`, `Cor Variacao Margem`, `Cor Gap` etc.), não hex fixos.
