@@ -83,7 +83,7 @@ Regras: no máximo dois pesos por bloco; títulos de visual em caixa alta apenas
 **Layout full-width (todas as páginas)**
 - Conteúdo de 1552 px, x = 24 a 1576, sem sidebar.
 - Cabeçalho, KPIs e faixas alinhados à esquerda.
-- Logo no canto direito da Visão Executiva; nas páginas internas, o título abre o conteúdo.
+- Logo grande no canto superior direito de todas as páginas (260 × 65 px, somente verde #35C77E e branco #FFFFFF).
 
 **Visão Executiva**
 - Header, KPIs e faixa de leitura partem de x = 24 e ocupam 1552 px.
@@ -97,7 +97,7 @@ Regras: no máximo dois pesos por bloco; títulos de visual em caixa alta apenas
 
 **Header**
 - Eyebrow com ciclo, título e subtítulo.
-- Logo no canto direito; sem filtros no cabeçalho da Visão Executiva.
+- Logo grande no canto superior direito de todas as páginas.
 - Linha de atualização e divisor.
 
 **KPI**
@@ -131,9 +131,9 @@ Regras: no máximo dois pesos por bloco; títulos de visual em caixa alta apenas
 - Fundo transparente; sem dependência de Bing/Azure Maps e sem pop-up de depreciação.
 - O mapa mostra a região selecionada em verde claro e as demais em verde escuro; o hover exibe o nome da região e o clique cross-filtra a página. O filtro persistente é feito pelo slicer de caixas ao lado, sincronizado por `syncGroup`.
 
-**Filtros em lista**
-- Checkboxes com fundo `#111E30`, borda `#1E2F47` e raio 6 px.
-- Seleção múltipla; o filtro de regiões da Visão Executiva usa o item nativo **Selecionar tudo** e abre com todas as regiões marcadas.
+**Filtros**
+- Páginas internas: dropdowns compactos com fundo `#111E30`, borda `#1E2F47` e raio 6 px.
+- Visão Executiva: slicer de regiões em lista com checkboxes, item nativo **Selecionar tudo** e todas as regiões marcadas por padrão.
 - Sincronização por `syncGroup` entre páginas.
 
 ---

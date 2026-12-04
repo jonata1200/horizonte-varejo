@@ -48,7 +48,7 @@ O painel é a camada de leitura executiva do ERP, com consolidação **D-1** e c
 
 - **Mapa do Brasil por região:** visual Shape Map nativo com TopoJSON das cinco regiões; a região selecionada fica em verde claro, as demais em verde escuro, e o nome aparece ao passar o mouse.
 - **Filtro por região:** caixas de seleção ao lado do mapa, todas marcadas por padrão; desmarque uma região para filtrar. As caixas são sincronizadas com as demais páginas por `syncGroup` e o mapa também cross-filtra ao clicar em uma região.
-- **Filtros em lista com seleção múltipla (páginas internas):** Formato, Cidade, Categoria, Marca e Canal, com checkboxes e rótulos legíveis.
+- **Filtros compactos em dropdown (páginas internas):** Formato, Cidade, Categoria, Marca e Canal, com rótulos legíveis e menos espaço ocupado.
 - **Slicers sincronizados:** Formato (páginas 2 e 4), Cidade (2 e 4), Categoria (3) e Canal (3). A Visão Executiva mantém apenas o filtro de região ao lado do mapa.
 - **Narrativa dinâmica:** as frases de leitura são medidas DAX e reagem aos filtros; não há números fixos nos textos.
 
@@ -106,7 +106,7 @@ O relatório usa uma linguagem visual corporativa escura, com mapa local, logo p
 | Texto | `#F2F6FC` (primário), `#C7D3E2` (secundário), `#9DAEC4` (apoio), `#8FA3BA` (metadados). |
 | Acentos | Verde `#35C77E`, azul `#5A9CFF`, teal `#2CB1A6`, âmbar `#F2B544`, coral `#F06A5A`, violeta `#8B7CF6`. |
 | Tipografia | Segoe UI / Segoe UI Semibold; título de página 21 pt, KPI 26 pt, títulos de visual 10 pt, corpo 8–9 pt. |
-| Componentes | Logo em SVG, KPIs com barra de acento e delta, leitura dinâmica, cards de gráfico, tabelas zebradas, mapa local e filtros em lista. |
+| Componentes | Logo em SVG verde e branco, KPIs com barra de acento e delta, leitura dinâmica, cards de gráfico, tabelas zebradas, mapa local e filtros compactos. |
 
 As regras detalhadas estão em [`docs/design-system.md`](docs/design-system.md).
 
@@ -167,7 +167,7 @@ O modelo TMDL importa com **6 tabelas**, **8 relacionamentos** e **87 medidas**.
 - Auto date/time desligado; tabelas automáticas e relacionamento extra removidos.
 - Chaves de fato e tabela de metas alocadas ocultas.
 - Dinheiro migrado para decimal/currency.
-- Logo própria, mapa Shape Map e filtros em lista com seleção múltipla.
+- Logo verde e branco, mapa Shape Map e filtros compactos em dropdown.
 - 0 alt text → alt text em todos os visuais; tab order único; botões com nome acessível.
 - Contraste de metadados/eixos corrigido (`#8FA3BA`) e rótulos do donut em cor escura.
 - Status textual e ação recomendada garantem leitura sem depender de cor.
@@ -185,7 +185,7 @@ O modelo TMDL importa com **6 tabelas**, **8 relacionamentos** e **87 medidas**.
 ## 8. Limitações conhecidas
 
 - O mapa é um **Shape Map nativo** com TopoJSON local das cinco regiões. O hover mostra o nome da região; o clique cross-filtra a página e as caixas de seleção ao lado mantêm o filtro sincronizado com as demais páginas.
-- Os filtros são listas com checkboxes (não tiles com ícones). Eles são legíveis, multisseleção e sincronizados entre as páginas internas.
+- Os filtros das páginas internas usam dropdowns compactos e sincronizados; o filtro de região da Visão Executiva usa checkboxes.
 - Todas as páginas usam layout full-width, sem sidebar; a Visão Executiva não tem mix de canais nem tabela de produtos, com foco na leitura executiva e no mapa por região.
 - O layout é desktop 1600 × 900; não há layout mobile dedicado.
 - O ciclo é um retrato de 2026: o filtro visual do combo e os textos de ciclo continuam fixos no ano corrente. Para virar um template plurianual, o próximo passo é um flag `CicloAtual` na `Calendario` e um slicer de período.
@@ -212,6 +212,6 @@ O modelo TMDL importa com **6 tabelas**, **8 relacionamentos** e **87 medidas**.
 - Auto date/time removido; modelo com 6 tabelas e 8 relacionamentos.
 - Narrativa dinâmica, período e atualização dinâmicos.
 - Logo Horizonte Varejo em SVG, mapa Shape Map por região com hover e filtro sincronizado nas demais páginas.
-- Filtros em lista com checkboxes e sincronização entre páginas.
+- Filtros compactos em dropdown e sincronização entre páginas.
 - Dados com exceções realistas e plano de ação com ação recomendada.
 - Prints, Setup.ps1, documentação revisada e repositório Git.

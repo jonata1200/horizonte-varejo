@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "ffce6ff4242b40269dc5",
   "position": {
-    "x": 1139,
+    "x": 1020,
     "y": 20,
     "z": 20,
-    "height": 76,
-    "width": 256,
+    "height": 56,
+    "width": 130,
     "tabOrder": 6100
   },
   "visual": {
@@ -18,7 +18,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Basic'"
+                  "Value": "'Dropdown'"
                 }
               }
             }
