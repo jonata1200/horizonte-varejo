@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Passe o mouse sobre a região e marque a caixa ao lado para filtrar",
+                    "value": "Desmarque uma região para filtrar; passe o mouse para ver o nome",
                     "textStyle": {
                       "fontFamily": "'Segoe UI'",
                       "fontSize": "7.5pt",
@@ -152,7 +152,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Passe o mouse sobre a região e marque a caixa ao lado para filtrar'"
+                  "Value": "'Desmarque uma região para filtrar; passe o mouse para ver o nome'"
                 }
               }
             }
