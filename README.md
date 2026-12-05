@@ -47,7 +47,7 @@ O painel é a camada de leitura executiva do ERP, com consolidação **D-1** e c
 ### Filtros
 
 - **Mapa do Brasil por região:** visual Shape Map nativo com TopoJSON das cinco regiões; a região selecionada fica em verde claro, as demais em verde escuro, e o nome aparece ao passar o mouse.
-- **Filtro por região:** caixas de seleção ao lado do mapa, todas marcadas por padrão; desmarque uma região para filtrar. As caixas são sincronizadas com as demais páginas por `syncGroup` e o mapa também cross-filtra ao clicar em uma região.
+- **Filtro por região:** caixas de seleção ao lado do mapa, todas marcadas por padrão; desmarque uma região para filtrar. O mapa também cross-filtra ao clicar em uma região. O filtro de região fica na Visão Executiva; as páginas internas usam os filtros compactos do topo.
 - **Filtros compactos em dropdown (páginas internas):** Formato, Cidade, Categoria, Marca e Canal, com rótulos legíveis e menos espaço ocupado.
 - **Slicers sincronizados:** Formato (páginas 2 e 4), Cidade (2 e 4), Categoria (3) e Canal (3). A Visão Executiva mantém apenas o filtro de região ao lado do mapa.
 - **Narrativa dinâmica:** as frases de leitura são medidas DAX e reagem aos filtros; não há números fixos nos textos.
@@ -154,15 +154,27 @@ O modelo TMDL importa com **6 tabelas**, **8 relacionamentos** e **87 medidas**.
 
 ---
 
-## 7. O que foi corrigido nesta versão
+## 7. Histórico de versões
 
-### P0
+### v2.2.0 — layout final e publicação
+
+- Sidebar removida das páginas internas; conteúdo full-width em todas as páginas.
+- Logo grande em verde e branco no canto superior direito de todas as páginas.
+- Títulos principais sem barra de rolagem.
+- Cards grandes restaurados ao tamanho original; cards pequenos ajustados ao texto.
+- Filtros das páginas internas compactados em dropdown para abrir espaço ao logo.
+- Mapa Shape Map com regiões verdes, nome no hover e filtro por checkboxes.
+- Prints atualizados e projeto publicado como repositório público.
+
+### v2.1.0 — base do portfólio
+
+#### P0
 
 - Metas agora são alocadas por produto e canal; o atingimento, o gap e a linha de meta do combo continuam corretos com qualquer filtro de Categoria, Marca ou Canal.
 - Narrativa, período, carimbo de atualização e resumo de lojas acima da meta passaram a ser medidas dinâmicas.
 - Números estáticos desatualizados foram removidos; a leitura acompanha os filtros.
 
-### P1
+#### P1
 
 - Auto date/time desligado; tabelas automáticas e relacionamento extra removidos.
 - Chaves de fato e tabela de metas alocadas ocultas.
@@ -173,7 +185,7 @@ O modelo TMDL importa com **6 tabelas**, **8 relacionamentos** e **87 medidas**.
 - Status textual e ação recomendada garantem leitura sem depender de cor.
 - Slicers sincronizados entre páginas.
 
-### P2
+#### P2
 
 - Dados mais realistas: HZ Paulista em 86,4% da meta, HZ Ponta Verde em 93,1%, HZ Umarizal em 109,8%, Eletro com margem negativa (-6,4%), Arroz como produto líder (20,0%) e Vinho em 12,0%.
 - Scatter com legenda por formato.
@@ -184,7 +196,7 @@ O modelo TMDL importa com **6 tabelas**, **8 relacionamentos** e **87 medidas**.
 
 ## 8. Limitações conhecidas
 
-- O mapa é um **Shape Map nativo** com TopoJSON local das cinco regiões. O hover mostra o nome da região; o clique cross-filtra a página e as caixas de seleção ao lado mantêm o filtro sincronizado com as demais páginas.
+- O mapa é um **Shape Map nativo** com TopoJSON local das cinco regiões. O hover mostra o nome da região; o clique cross-filtra a página e as caixas de seleção ao lado controlam o filtro de região da Visão Executiva. As páginas internas usam os filtros compactos do topo.
 - Os filtros das páginas internas usam dropdowns compactos e sincronizados; o filtro de região da Visão Executiva usa checkboxes.
 - Todas as páginas usam layout full-width, sem sidebar; a Visão Executiva não tem mix de canais nem tabela de produtos, com foco na leitura executiva e no mapa por região.
 - O layout é desktop 1600 × 900; não há layout mobile dedicado.
@@ -204,14 +216,15 @@ O modelo TMDL importa com **6 tabelas**, **8 relacionamentos** e **87 medidas**.
 
 ## 10. Versão
 
-**v2.1.0** — ciclo 2026, Visão Executiva redesenhada e mapa por região com hover e caixas de seleção.
+**v2.2.0** — layout final full-width, logo verde e branco em todas as páginas, cards ajustados e filtros compactos. Publicado em [jonata1200/horizonte-varejo](https://github.com/jonata1200/horizonte-varejo).
 
-- Todas as páginas sem sidebar; Visão Executiva sem mix de canais e sem tabela de produtos, com dois gráficos à esquerda e mapa do Brasil à direita.
-- Mapa do Brasil com Shape Map nativo, regiões verdes, nome no hover e caixas de seleção sincronizadas.
+- Layout full-width em todas as páginas, sem sidebar; títulos sem rolagem.
+- Visão Executiva sem mix de canais e sem tabela de produtos, com dois gráficos à esquerda e mapa do Brasil à direita.
+- Mapa do Brasil com Shape Map nativo, regiões verdes, nome no hover e caixas de seleção de região.
 - Metas alocadas por loja × mês × canal × produto.
 - Auto date/time removido; modelo com 6 tabelas e 8 relacionamentos.
 - Narrativa dinâmica, período e atualização dinâmicos.
-- Logo Horizonte Varejo em SVG, mapa Shape Map por região com hover e filtro sincronizado nas demais páginas.
+- Logo Horizonte Varejo em SVG verde e branco, mapa Shape Map por região com hover e filtro de região por checkboxes.
 - Filtros compactos em dropdown e sincronização entre páginas.
 - Dados com exceções realistas e plano de ação com ação recomendada.
 - Prints, Setup.ps1, documentação revisada e repositório Git.
