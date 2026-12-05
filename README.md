@@ -213,7 +213,6 @@ horizonte-varejo/
 │   ├── dicionario-dados.md
 │   ├── design-system.md
 │   └── screenshots/
-├── Setup.ps1                         ajusta o caminho dos dados
 └── README.md
 ```
 
@@ -228,14 +227,11 @@ horizonte-varejo/
    ```
 
 2. Abra `Horizonte Varejo.pbip` no **Power BI Desktop** (versão de novembro/2026 ou superior).
-3. Se o caminho dos dados não existir na sua máquina, execute uma vez:
-
-   ```powershell
-   .\Setup.ps1
-   ```
-
+3. Se o caminho dos dados não existir na sua máquina, ajuste o parâmetro `PastaDados` para a pasta `Data` deste projeto em **Transformar dados → Gerenciar parâmetros**.
 4. Clique em **Atualizar agora**.
 5. Feche os painéis **Filtros** e **Visualizações** para ver o dashboard em tela cheia.
+
+> O parâmetro `PastaDados` fica em `Horizonte Varejo.SemanticModel/definition/expressions.tmdl` e centraliza o caminho dos CSVs.
 
 ---
 

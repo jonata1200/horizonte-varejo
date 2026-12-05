@@ -197,12 +197,12 @@ As faixas de status são uma decisão de negócio documentada: 100% é a meta; 9
 - Medidas YTD usam `REMOVEFILTERS ( Calendario )` apenas na data, preservando filtros de loja, produto e canal.
 - `ALLSELECTED` é usado em participação e ranking para respeitar a seleção do usuário.
 - Colunas técnicas e de ordenação estão ocultas; chaves das fatos têm `summarizeBy: none`.
-- O parâmetro `PastaDados` centraliza o caminho dos CSVs em `expressions.tmdl`; `Setup.ps1` ajusta o caminho em outra máquina.
+- O parâmetro `PastaDados` centraliza o caminho dos CSVs em `expressions.tmdl`; em outra máquina, ajuste o valor em **Transformar dados → Gerenciar parâmetros**.
 
 ### Checklist de atualização
 
 1. Atualizar os CSVs em `Data/`.
-2. Se necessário, rodar `Setup.ps1` para ajustar `PastaDados`.
+2. Se necessário, ajustar o parâmetro `PastaDados` em **Transformar dados → Gerenciar parâmetros**.
 3. Atualizar o modelo no Power BI Desktop.
 4. Validar o relatório com `powerbi-report-author validate`.
 5. Conferir os KPIs de controle: receita YTD, meta YTD, gap e atingimento.
