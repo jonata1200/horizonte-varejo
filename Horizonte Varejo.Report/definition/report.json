@@ -52,6 +52,11 @@
       "type": "RegisteredResources",
       "items": [
         {
+          "name": "brazil-regions.topo.json",
+          "path": "brazil-regions.topo.json",
+          "type": "ShapeMap"
+        },
+        {
           "name": "horizonte-logo.svg",
           "path": "horizonte-logo.svg",
           "type": "Image"
@@ -60,11 +65,6 @@
           "name": "HorizonteCorporate.json",
           "path": "HorizonteCorporate.json",
           "type": "CustomTheme"
-        },
-        {
-          "name": "brazil-regions.topo.json",
-          "path": "brazil-regions.topo.json",
-          "type": "ShapeMap"
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "be5fa8e558754b2c8fc2",
   "position": {
     "x": 1160,
@@ -11,6 +11,30 @@
   },
   "visual": {
     "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Canais"
+                    }
+                  },
+                  "Property": "Canal"
+                }
+              },
+              "queryRef": "Canais.Canal",
+              "nativeQueryRef": "Canal",
+              "active": true,
+              "displayName": "Canal"
+            }
+          ]
+        }
+      }
+    },
     "objects": {
       "data": [
         {
@@ -273,47 +297,15 @@
       ],
       "general": [
         {
-          "properties": {
-            "altText": {
-              "expr": {
-                "Literal": {
-                  "Value": "Filtro de Canal"
-                }
-              }
-            }
-          }
+          "properties": {}
         }
       ]
-    },
-    "drillFilterOtherVisuals": true,
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Canais"
-                    }
-                  },
-                  "Property": "Canal"
-                }
-              },
-              "queryRef": "Canais.Canal",
-              "nativeQueryRef": "Canal",
-              "active": true,
-              "displayName": "Canal"
-            }
-          ]
-        }
-      }
     },
     "syncGroup": {
       "groupName": "Canal",
       "fieldChanges": true,
       "filterChanges": true
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

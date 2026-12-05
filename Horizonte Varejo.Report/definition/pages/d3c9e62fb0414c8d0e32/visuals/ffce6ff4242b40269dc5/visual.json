@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ffce6ff4242b40269dc5",
   "position": {
     "x": 1020,
@@ -11,6 +11,30 @@
   },
   "visual": {
     "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Produtos"
+                    }
+                  },
+                  "Property": "Marca"
+                }
+              },
+              "queryRef": "Produtos.Marca",
+              "nativeQueryRef": "Marca",
+              "active": true,
+              "displayName": "Marca"
+            }
+          ]
+        }
+      }
+    },
     "objects": {
       "data": [
         {
@@ -273,47 +297,15 @@
       ],
       "general": [
         {
-          "properties": {
-            "altText": {
-              "expr": {
-                "Literal": {
-                  "Value": "Filtro de Marca"
-                }
-              }
-            }
-          }
+          "properties": {}
         }
       ]
-    },
-    "drillFilterOtherVisuals": true,
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Produtos"
-                    }
-                  },
-                  "Property": "Marca"
-                }
-              },
-              "queryRef": "Produtos.Marca",
-              "nativeQueryRef": "Marca",
-              "active": true,
-              "displayName": "Marca"
-            }
-          ]
-        }
-      }
     },
     "syncGroup": {
       "groupName": "Marca",
       "fieldChanges": true,
       "filterChanges": true
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

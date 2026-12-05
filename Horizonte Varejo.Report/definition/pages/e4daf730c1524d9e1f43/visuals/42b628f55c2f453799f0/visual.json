@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "42b628f55c2f453799f0",
   "position": {
     "x": 1255,
@@ -11,17 +11,33 @@
   },
   "visual": {
     "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Vendas"
+                    }
+                  },
+                  "Property": "Texto Pontos Atencao"
+                }
+              },
+              "queryRef": "Vendas.Texto Pontos Atencao",
+              "nativeQueryRef": "Texto Pontos Atencao",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
     "objects": {
       "labels": [
         {
           "properties": {
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "Segoe UI"
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -240,29 +256,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Vendas"
-                    }
-                  },
-                  "Property": "Texto Pontos Atencao"
-                }
-              },
-              "queryRef": "Vendas.Texto Pontos Atencao",
-              "nativeQueryRef": "Texto Pontos Atencao",
-              "active": true
-            }
-          ]
-        }
-      }
-    }
+    "drillFilterOtherVisuals": true
   }
 }
