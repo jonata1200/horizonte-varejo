@@ -1,4 +1,4 @@
-expression PastaDados = "C:\Users\Jonata\Documents\Power BI\01 - Horizonte Varejo\Data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression PastaDados = "C:\Users\Jonata\Documents\GitHub\horizonte-varejo\Data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: f6e36993-ef46-4545-8362-2bb342cc9ae6
 
 	annotation PBI_ResultType = Text
