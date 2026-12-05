@@ -55,22 +55,29 @@ O painel funciona como a camada de leitura executiva do ERP, com consolidação 
 
 ## O painel
 
-| Visão Executiva | Lojas & Regiões |
-|---|---|
-| ![Visão Executiva](docs/screenshots/01-visao-executiva.png) | ![Lojas & Regiões](docs/screenshots/02-lojas-regioes.png) |
+### Visão Executiva
 
-| Produtos & Categorias | Metas & Performance |
-|---|---|
-| ![Produtos & Categorias](docs/screenshots/03-produtos-categorias.png) | ![Metas & Performance](docs/screenshots/04-metas-performance.png) |
+![Visão Executiva](docs/screenshots/01-visao-executiva.png)
 
-### As quatro páginas
+*4 KPIs, receita realizada vs. meta, receita por região, mapa do Brasil com filtro por checkboxes e leitura dinâmica.*
 
-| Página | Pergunta que responde | Destaques |
-|---|---|---|
-| **Visão Executiva** | Como a rede está fechando o ciclo? | 4 KPIs, receita realizada vs. meta, receita por região, mapa do Brasil por região, filtro por checkboxes e leitura dinâmica. |
-| **Lojas & Regiões** | Quais unidades puxam o resultado? | Ranking, dispersão receita × produtividade, matriz região × formato e detalhe das lojas. |
-| **Produtos & Categorias** | Qual mix sustenta receita e margem? | Receita e margem por categoria, receita por marca, matriz categoria × canal e desempenho por produto. |
-| **Metas & Performance** | Onde está o gap e qual o plano? | Meta, realizado, gap, atingimento, gauge, gap por loja e plano de ação com **Ação Recomendada**. |
+### Lojas & Regiões
+
+![Lojas & Regiões](docs/screenshots/02-lojas-regioes.png)
+
+*Ranking, dispersão receita × produtividade, matriz região × formato e detalhe das lojas.*
+
+### Produtos & Categorias
+
+![Produtos & Categorias](docs/screenshots/03-produtos-categorias.png)
+
+*Receita e margem por categoria, receita por marca, matriz categoria × canal e desempenho por produto.*
+
+### Metas & Performance
+
+![Metas & Performance](docs/screenshots/04-metas-performance.png)
+
+*Meta, realizado, gap, atingimento, gauge, gap por loja e plano de ação com **Ação Recomendada**.*
 
 ---
 
